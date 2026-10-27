@@ -85,7 +85,7 @@
 
   var state = { mode: null, i: 0, answers: [] };
   var $ = function (sel) { return app.querySelector(sel); };
-  var panels = { intro: $('[data-panel="intro"]'), quiz: $('[data-panel="quiz"]'), result: $('[data-panel="result"]') };
+  var panels = { intro: $('[data-panel="intro"]'), quiz: $('[data-panel="quiz"]'), gate: $('[data-panel="gate"]'), result: $('[data-panel="result"]') };
   function show(name) {
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== name; });
     var top = app.getBoundingClientRect().top + window.pageYOffset - 100;
@@ -142,7 +142,7 @@
   function advance() {
     if (!state.answers[state.i]) return;
     if (state.i < QUESTIONS.length - 1) { state.i++; renderQuestion(); }
-    else { renderResult(); show('result'); }
+    else { prepareGate(); show('gate'); }
   }
   nextBtn.addEventListener('click', advance);
   backBtn.addEventListener('click', function () {
@@ -168,37 +168,58 @@
   }
   function band(n) { for (var i = 0; i < BANDS.length; i++) if (n >= BANDS[i].min) return BANDS[i]; return BANDS[BANDS.length - 1]; }
 
-  function renderResult() {
+  function prepareGate() {
     var sorted = compute();
     var b = band(overall);
     var rec = RECOMMEND[state.mode][lowest.id];
-    $('[data-score]').innerHTML = overall + '<small>/100</small>';
+    var f = $('[data-unlock]');
+    f.querySelector('[name="mode"]').value = state.mode === 'team' ? 'Organisation' : 'Individual';
+    f.querySelector('[name="overall"]').value = overall;
+    f.querySelector('[name="band"]').value = b.name;
+    f.querySelector('[name="breakdown"]').value = STEPS.map(function (s) { return s.key + ' ' + s.name + ': ' + scores[s.id]; }).join('\n');
+    f.querySelector('[name="lowest"]').value = lowest.name;
+    f.querySelector('[name="recommended"]').value = rec.title;
+    var orgField = f.querySelector('[data-org-field]');
+    if (orgField) orgField.hidden = state.mode !== 'team';
+    var btn = f.querySelector('button[type="submit"]');
+    btn.disabled = false; btn.textContent = 'Show my results';
+    return sorted;
+  }
+
+  function renderResult(firstName) {
+    var sorted = compute();
+    var b = band(overall);
+    var rec = RECOMMEND[state.mode][lowest.id];
+    var scoreEl = $('[data-score]');
     $('[data-band]').textContent = b.name;
     $('[data-band-text]').textContent = b.text;
-    $('[data-who]').textContent = state.mode === 'team' ? 'Your organisation’s Consistency Score' : 'Your Consistency Score';
+    $('[data-who]').textContent = state.mode === 'team' ? 'Your organisation’s Consistency Score' : (firstName ? firstName + ', your Consistency Score' : 'Your Consistency Score');
     $('[data-bars]').innerHTML = STEPS.map(function (s) {
       var low = s.id === lowest.id ? ' class="is-low"' : '';
-      return '<li><b>' + s.key + '</b><em>' + esc(s.name) + '</em><span class="bar"><i' + low + ' style="width:' + Math.max(scores[s.id], 3) + '%"></i></span><span>' + scores[s.id] + '</span></li>';
+      return '<li><b>' + s.key + '</b><em>' + esc(s.name) + '</em><span class="bar"><i' + low + ' style="width:0%" data-w="' + Math.max(scores[s.id], 3) + '"></i></span><span>' + scores[s.id] + '</span></li>';
     }).join('');
     $('[data-strong]').textContent = highest.key + ': ' + highest.name;
     $('[data-weak]').textContent = lowest.key + ': ' + lowest.name;
-    $('[data-rec]').innerHTML = '<a class="text-link" href="' + rec.href + '">' + esc(rec.title) + '</a>. ' + esc(rec.why);
-    var unlockForm = $('[data-unlock]');
-    unlockForm.querySelector('[name="mode"]').value = state.mode === 'team' ? 'Organisation' : 'Individual';
-    unlockForm.querySelector('[name="overall"]').value = overall;
-    unlockForm.querySelector('[name="band"]').value = b.name;
-    unlockForm.querySelector('[name="breakdown"]').value = STEPS.map(function (s) { return s.key + ' ' + s.name + ': ' + scores[s.id]; }).join('\n');
-    unlockForm.querySelector('[name="lowest"]').value = lowest.name;
-    unlockForm.querySelector('[name="recommended"]').value = rec.title;
-    var orgField = unlockForm.querySelector('[data-org-field]');
-    if (orgField) orgField.hidden = state.mode !== 'team';
+    $('[data-rec]').innerHTML = 'For your lowest step we also suggest <a class="text-link" href="' + rec.href + '">' + esc(rec.title) + '</a>: ' + esc(rec.why.charAt(0).toLowerCase() + rec.why.slice(1));
+    var teamCta = $('[data-team-cta]'); if (teamCta) teamCta.hidden = state.mode !== 'team';
+    $('[data-plan-name]').textContent = firstName ? firstName + ', here is your action plan' : 'Your action plan';
     renderPlan(sorted);
-    $('[data-plan]').hidden = true;
-    $('[data-unlock-wrap]').hidden = false;
-    var cta = $('[data-cta]');
-    cta.innerHTML = state.mode === 'team'
-      ? '<a class="btn btn--red" href="contact.html?interest=organisation">Talk to us about your team</a><a class="btn btn--line" href="' + rec.href + '">See ' + esc(rec.title) + '</a>'
-      : '<a class="btn btn--red" href="book.html?session=clarity">Book a Clarity Session</a><a class="btn btn--line" href="' + rec.href + '">See ' + esc(rec.title) + '</a>';
+    /* score counts up, bars grow in */
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { scoreEl.innerHTML = overall + '<small>/100</small>'; }
+    else {
+      var t0 = null;
+      var tick = function (ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+        scoreEl.innerHTML = Math.round(overall * e) + '<small>/100</small>';
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    window.setTimeout(function () {
+      Array.prototype.forEach.call(app.querySelectorAll('[data-bars] i'), function (i) { i.style.width = i.getAttribute('data-w') + '%'; });
+    }, 120);
   }
 
   function renderPlan(sorted) {
@@ -216,27 +237,34 @@
     e.preventDefault();
     if (!unlock.checkValidity()) { unlock.reportValidity(); return; }
     var btn = unlock.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = 'Preparing your plan';
-    var reveal = function () {
-      $('[data-unlock-wrap]').hidden = true;
-      var plan = $('[data-plan]');
-      plan.hidden = false;
-      var first = unlock.querySelector('[name="name"]').value.trim().split(' ')[0];
-      $('[data-plan-name]').textContent = first ? first + ', here is your action plan' : 'Your action plan';
-      plan.setAttribute('tabindex', '-1'); plan.focus();
-    };
-    var body = new URLSearchParams(new FormData(unlock));
+    btn.disabled = true; btn.textContent = 'Preparing your results';
+    var first = unlock.querySelector('[name="name"]').value.trim().split(' ')[0];
     var done = false;
-    var finish = function () { if (!done) { done = true; reveal(); } };
+    var finish = function () {
+      if (done) return; done = true;
+      renderResult(first);
+      show('result');
+      var top = app.querySelector('.sc-result__top'); if (top) { top.setAttribute('tabindex', '-1'); top.focus({ preventScroll: true }); }
+    };
     try {
-      fetch(unlock.getAttribute('action'), { method: 'POST', body: body, headers: { 'Accept': 'application/json' } })
+      fetch(unlock.getAttribute('action'), { method: 'POST', body: new FormData(unlock), headers: { 'Accept': 'application/json' } })
         .then(finish, finish);
       window.setTimeout(finish, 6000);
     } catch (err) { finish(); }
   });
 
+  /* Arriving from the question on the home page: carry the first answer in */
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var m = params.get('mode'), a1 = parseInt(params.get('a1'), 10);
+    if ((m === 'self' || m === 'team') && a1 >= 1 && a1 <= 5) {
+      state.mode = m; state.answers = [a1]; state.i = 1;
+      show('quiz'); renderQuestion();
+    }
+  })();
+
   var printBtn = $('[data-print]');
   if (printBtn) printBtn.addEventListener('click', function () { try { window.print(); } catch (e) {} });
   var restart = $('[data-restart]');
-  if (restart) restart.addEventListener('click', function () { show('intro'); });
+  if (restart) restart.addEventListener('click', function () { state.answers = []; state.i = 0; show('intro'); });
 })();

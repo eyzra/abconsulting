@@ -197,7 +197,7 @@ strong{font-weight:700}
 .hero__tally{position:absolute;left:clamp(-56px,-4vw,-16px);bottom:-40px;width:min(330px,86%)}
 .hero__badge{position:absolute;right:-12px;top:28px;background:var(--black);color:var(--white);border-radius:8px;padding:14px 16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
 .hero__badge strong{display:block;font-size:var(--t-xl);line-height:1}
-.hero__badge span{display:block;font-size:var(--t-xs);color:#B8BDCB;margin-top:4px}
+.hero__badge > span{display:block;font-size:var(--t-xs);color:#B8BDCB;margin-top:4px}
 .hero__badge strong em{font-style:normal;color:var(--red)}
 @media (max-width:920px){
   .hero__grid{grid-template-columns:1fr}
@@ -714,3 +714,131 @@ strong{font-weight:700}
 .pm__card:first-child{display:flex;flex-direction:column;justify-content:space-between}
 .kit__img img{object-position:center 20%}
 .kit__img--logo img{object-position:center}
+
+/* ── Hero globe (background) ── */
+.hero{padding-top:clamp(16px,2.5vw,40px)}
+.hero__grid{position:relative;z-index:1}
+.hero__bg-globe{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.28;pointer-events:none}
+.hero h1 .accent{color:var(--red)}
+@media (max-width:920px){.hero__bg-globe{opacity:.22}}
+
+/* ── Organisation logos ── */
+.org__logo{display:flex;align-items:center;height:96px;margin-bottom:18px}
+.org__logo img{max-height:96px;max-width:140px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.org strong{font-size:var(--t-xl)}
+
+/* ── Motion ──
+   Easing: out-quint for movement, out-quad for opacity, out-back for small pops. */
+:root{
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+  --ease-out-quad:cubic-bezier(.25,.46,.45,.94);
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --ease-out-back:cubic-bezier(.34,1.56,.64,1);
+  --ease-in-out-cubic:cubic-bezier(.65,0,.35,1);
+}
+html.js .rv{opacity:0;transform:translate3d(0,32px,0);transition:opacity .7s var(--ease-out-quad),transform 1s var(--ease-out-quint);transition-delay:var(--d,0ms);will-change:opacity,transform}
+html.js .rv--left{transform:translate3d(-40px,0,0)}
+html.js .rv--right{transform:translate3d(40px,0,0)}
+html.js .rv--scale{transform:scale(.94)}
+html.js .rv--fade{transform:none}
+html.js .rv.is-in{opacity:1;transform:none}
+html.js .rv .label::before{transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease-in-out-cubic) .25s}
+html.js .rv.is-in .label::before{transform:scaleX(1)}
+
+/* Word-by-word headline rise */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w > span{display:inline-block}
+html.js .split-ready .w > span{transform:translate3d(0,110%,0);opacity:0;animation:wordUp .9s var(--ease-out-expo) forwards;animation-delay:var(--d,0ms)}
+@keyframes wordUp{to{transform:none;opacity:1}}
+
+/* Hero load sequence */
+html.js .load-up{opacity:0;animation:loadUp 1s var(--ease-out-quint) forwards;animation-delay:var(--d,0ms)}
+html.js .load-scale{opacity:0;animation:loadScale 1.2s var(--ease-out-expo) forwards;animation-delay:var(--d,0ms)}
+html.js .load-pop{opacity:0;animation:loadPop .7s var(--ease-out-back) forwards;animation-delay:var(--d,0ms)}
+html.js .load-right{opacity:0;animation:loadRight 1s var(--ease-out-quint) forwards;animation-delay:var(--d,0ms)}
+html.js .load-fade{opacity:0;animation:loadFade 1.6s var(--ease-out-quad) forwards;animation-delay:var(--d,0ms)}
+@keyframes loadUp{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+@keyframes loadScale{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes loadPop{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes loadRight{from{opacity:0;transform:translate3d(36px,0,0)}to{opacity:1;transform:none}}
+@keyframes loadFade{from{opacity:0}to{opacity:1}}
+.hero__media .photo img{transition:transform 1.2s var(--ease-out-quint)}
+.hero__media:hover .photo img{transform:scale(1.03)}
+
+/* Hover lift on cards */
+.door,.voice,.member,.topic,.habit,.org{transition:transform .5s var(--ease-out-quint),box-shadow .5s var(--ease-out-quint),border-color .3s ease}
+.door:hover,.voice:hover,.member:hover,.topic:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(4,28,102,.35)}
+.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .35s var(--ease-out-back)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .rv,html.js .load-up,html.js .load-scale,html.js .load-pop,html.js .load-right,html.js .load-fade,html.js .split-ready .w > span{opacity:1!important;transform:none!important;animation:none!important}
+  html.js .rv .label::before{transform:none}
+}
+
+/* ── BETTER tiles that open ── */
+.better--interactive li{padding:0;min-height:0}
+.better--interactive button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;min-height:200px;padding:22px 18px 24px;cursor:pointer;border-radius:10px}
+.better--interactive button:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.better--interactive li{transition:background-color .3s ease,border-color .3s ease,transform .45s var(--ease-out-quint)}
+.better--interactive li:hover{transform:translateY(-4px)}
+.better--interactive li.is-active{background:var(--white);border-color:var(--white)}
+.better--interactive li.is-active .better__letter{color:var(--blue)}
+.better--interactive li.is-active .better__title{color:var(--black)}
+.better--interactive li.is-active .better__step{color:var(--red)}
+.better__panel{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:20px 28px;align-items:center;padding:24px 28px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.better__panel b{font-weight:800;font-size:3rem;line-height:.9;color:var(--white);letter-spacing:-.04em}
+.better__panel strong{display:block;color:var(--white);font-size:var(--t-lg);letter-spacing:var(--track)}
+.better__panel p{margin-top:4px;color:var(--on-dark)}
+.better__panel .swap{animation:loadUp .6s var(--ease-out-quint)}
+@media (max-width:760px){.better__panel{grid-template-columns:1fr}.better__panel b{display:none}}
+
+/* ── Home scorecard teaser ── */
+.teaser{background:var(--white);border-radius:14px;padding:clamp(22px,3vw,32px);color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.teaser__top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.teaser__count{font-size:var(--t-xs);font-weight:700;color:var(--slate)}
+.teaser__mode{display:inline-flex;background:var(--blue-tint);border-radius:999px;padding:4px}
+.teaser__mode button{border:0;background:none;font:700 var(--t-xs)/1 var(--sans);padding:9px 14px;border-radius:999px;color:var(--slate);cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.teaser__mode button[aria-pressed="true"]{background:var(--blue);color:var(--white)}
+.teaser__step{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;font-size:var(--t-sm);color:var(--red)}
+.teaser__step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:var(--white);font-weight:800}
+.teaser__q{margin-top:12px;font-weight:800;font-size:var(--t-xl);line-height:1.25;color:var(--black);letter-spacing:var(--track);min-height:3.75em}
+.teaser__scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.teaser__scale a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:2px solid var(--line);border-radius:10px;text-decoration:none;font-size:.72rem;font-weight:600;color:var(--slate);transition:border-color .2s ease,background-color .2s ease,transform .35s var(--ease-out-back)}
+.teaser__scale a b{font-size:var(--t-lg);font-weight:800;color:var(--black)}
+.teaser__scale a:hover{border-color:var(--blue);background:var(--blue-tint);transform:translateY(-3px)}
+.teaser__note{margin-top:14px;font-size:var(--t-xs);color:var(--slate)}
+@media (max-width:420px){.teaser__scale a{font-size:.62rem}}
+
+/* ── WhatsApp button ── */
+.wa{position:fixed;right:20px;bottom:20px;z-index:90;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border-radius:999px;background:#1FAF55;color:#fff;text-decoration:none;font-weight:700;font-size:var(--t-sm);box-shadow:0 14px 32px -12px rgba(0,0,0,.45);transition:transform .4s var(--ease-out-back),background-color .2s ease}
+.wa:hover{transform:translateY(-3px) scale(1.03);background:#18994A}
+.wa svg{width:28px;height:28px;fill:#fff;flex:0 0 auto}
+html.js .wa{opacity:0;transform:translateY(20px) scale(.9);animation:loadPop .8s var(--ease-out-back) 1.6s forwards}
+@media (max-width:640px){.wa{right:14px;bottom:14px;width:56px;padding:0;justify-content:center}.wa span{display:none}}
+@media print{.wa{display:none}}
+body.nav-open .wa{display:none}
+
+/* ── Scorecard gate ── */
+.sc-gate{border:2px solid var(--black);border-radius:14px;padding:clamp(24px,4vw,40px)}
+.sc-gate__ready{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--red);font-size:var(--t-sm)}
+.sc-gate__ready i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(217,35,50,.5);animation:pulse 1.8s var(--ease-out-quad) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(217,35,50,0)}100%{box-shadow:0 0 0 0 rgba(217,35,50,0)}}
+.sc-gate h2{margin-top:14px;font-size:var(--t-3xl)}
+.sc-gate > p{margin-top:12px;color:var(--slate);max-width:40rem}
+.sc-gate .form{margin-top:28px}
+.sc-gate__blur{margin-top:28px;filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.sc-next{margin-top:40px;border-radius:14px;padding:clamp(24px,4vw,40px);background:var(--blue);color:var(--on-dark)}
+.sc-next h3{color:var(--white);font-size:var(--t-2xl)}
+.sc-next p{margin-top:10px;max-width:40rem}
+.sc-next .btn-row{margin-top:24px}
+.bars .bar i{transition:width 1.2s var(--ease-out-quint)}
+.sc-next--flush{margin-top:0}
+html.js .hero__bg-globe{opacity:0;animation:globeIn 2.2s var(--ease-out-quad) .1s forwards}
+@keyframes globeIn{to{opacity:.28}}
+@media (max-width:920px){@keyframes globeIn{to{opacity:.22}}}
+@media (prefers-reduced-motion:reduce){html.js .hero__bg-globe{opacity:.28;animation:none}}
+.promo .teaser .teaser__q{margin-top:12px;font-size:var(--t-xl);line-height:1.25}
+.promo .teaser .teaser__note{margin-top:14px;font-size:var(--t-xs);line-height:1.5}
+@media (max-width:920px){.hero__media .hero__tally{width:min(250px,68%);bottom:-34px}.hero__media .hero__tally .tally{padding:14px 16px 12px}}

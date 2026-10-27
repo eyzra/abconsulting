@@ -8,6 +8,7 @@
 
 <link rel="canonical" href="https://abconsulting.ng/scorecard.html">
 <meta name="theme-color" content="#062EA1">
+<script>document.documentElement.classList.add('js')</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABConsulting">
 <meta property="og:title" content="The Consistency Scorecard | ABConsulting">
@@ -22,7 +23,7 @@
 <link rel="icon" type="image/png" href="asset/ABCONSULTING.png">
 <link rel="apple-touch-icon" href="asset/ABCONSULTING.png">
 <link rel="preload" href="asset/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="asset/css/site.css?v=20261027d">
+<link rel="stylesheet" href="asset/css/site.css?v=20261027g">
 
 </head>
 <body>
@@ -68,7 +69,7 @@
           <button type="button" data-mode="self"><strong>Myself</strong><span>How consistently I turn my goals into daily action, and how I lead the people around me.</span></button>
           <button type="button" data-mode="team"><strong>My team or organisation</strong><span>How consistently our organisation sets direction, executes and grows its people.</span></button>
         </div>
-        <p class="form__note mt-m">Each question uses the same five-point scale, from Never to Always. Nothing is sent anywhere until you choose to unlock your action plan.</p>
+        <p class="form__note mt-m">Each question uses the same five-point scale, from Never to Always. Your answers stay on your device until you ask to see your results.</p>
       </div>
 
       <div class="sc-panel" data-panel="quiz" hidden>
@@ -77,6 +78,32 @@
         <div class="sc-nav">
           <button class="btn btn--line" type="button" data-back>Back</button>
           <button class="btn" type="button" data-next disabled>Next question</button>
+        </div>
+      </div>
+
+      <div class="sc-panel" data-panel="gate" hidden>
+        <div class="sc-gate">
+          <span class="sc-gate__ready"><i aria-hidden="true"></i>All 18 answered. Your results are ready.</span>
+          <h2>Where should we send your results?</h2>
+          <p>Enter your details to see your Consistency Score, your breakdown across the six BETTER steps and your personal action plan.</p>
+          <form class="form" action="https://formspree.io/f/xrppqrej" method="post" data-unlock novalidate>
+            <input type="hidden" name="form_type" value="scorecard"><input type="hidden" name="_subject" value="New Consistency Scorecard lead">
+            <div class="form__row">
+              <div class="field"><label for="sc-name">Your name</label><input id="sc-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+              <div class="field"><label for="sc-email">Email address</label><input id="sc-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+            </div>
+            <div class="form__row">
+              <div class="field"><label for="sc-phone">Phone or WhatsApp <span class="opt">(optional)</span></label><input id="sc-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+              <div class="field" data-org-field hidden><label for="sc-org">Organisation <span class="opt">(optional)</span></label><input id="sc-org" name="organisation" type="text" autocomplete="organization" maxlength="160"></div>
+            </div>
+            <input type="hidden" name="mode"><input type="hidden" name="overall"><input type="hidden" name="band"><input type="hidden" name="breakdown"><input type="hidden" name="lowest"><input type="hidden" name="recommended"><input type="hidden" name="join_mailing_list" value="Yes">
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="btn-row"><button class="btn btn--red" type="submit">Show my results</button></div>
+            <p class="form__note">You'll also join the Becoming Better mailing list and get Dr. B's short letter every Friday. Unsubscribe any time. We never share your details.</p>
+          </form>
+          <div class="sc-gate__blur" aria-hidden="true">
+            <ul class="bars"><li><b>B</b><span class="bar"><i style="width:70%"></i></span><span>??</span></li><li><b>E</b><span class="bar"><i style="width:55%"></i></span><span>??</span></li><li><b>T</b><span class="bar"><i style="width:40%"></i></span><span>??</span></li><li><b>T</b><span class="bar"><i style="width:62%"></i></span><span>??</span></li></ul>
+          </div>
         </div>
       </div>
 
@@ -97,29 +124,18 @@
           <div><h3>Your strongest step</h3><strong data-strong></strong></div>
           <div class="is-low"><h3>The step holding you back</h3><strong data-weak></strong></div>
         </div>
-        <p class="mt-m"><strong>Where Dr. B would start with you:</strong> <span data-rec></span></p>
-        <div class="btn-row mt-m" data-cta></div>
 
-        <div class="sc-unlock" data-unlock-wrap>
-          <h3>Get your action plan</h3>
-          <p>Two practical actions for each BETTER step, ordered from your lowest score to your highest. Tell us where to follow up and the plan opens straight away.</p>
-          <form class="form" action="https://formspree.io/f/xrppqrej" method="post" data-unlock novalidate>
-            <input type="hidden" name="form_type" value="scorecard"><input type="hidden" name="_subject" value="New Consistency Scorecard lead">
-            <div class="form__row">
-              <div class="field"><label for="sc-name">Your name</label><input id="sc-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
-              <div class="field"><label for="sc-email">Email address</label><input id="sc-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
-            </div>
-            <div class="form__row">
-              <div class="field"><label for="sc-phone">Phone or WhatsApp <span class="opt">(optional)</span></label><input id="sc-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
-              <div class="field" data-org-field hidden><label for="sc-org">Organisation <span class="opt">(optional)</span></label><input id="sc-org" name="organisation" type="text" autocomplete="organization" maxlength="160"></div>
-            </div>
-            <input type="hidden" name="mode"><input type="hidden" name="overall"><input type="hidden" name="band"><input type="hidden" name="breakdown"><input type="hidden" name="lowest"><input type="hidden" name="recommended"><input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <div class="btn-row"><button class="btn btn--red" type="submit">Show my action plan</button></div>
-            <p class="form__note">Your results go to Dr. B's team so we can follow up once. We never share your details.</p>
-          </form>
+        <div class="sc-next on-dark">
+          <h3>Talk your results through with Dr. B</h3>
+          <p>In a One on One Clarity Session, Dr. B looks at your lowest step with you and helps you decide exactly what to do about it. <span data-rec></span></p>
+          <div class="btn-row">
+            <a class="btn btn--red" href="https://form.jotform.com/262915746039566" target="_blank" rel="noopener">Book a Clarity Session</a>
+            <a class="btn btn--ghost-light" href="https://chat.whatsapp.com/LA8G5MjtGHXCkwbqVpPUIh?mode=gi_t" target="_blank" rel="noopener">Join the Becoming Better community</a>
+          </div>
+          <div class="btn-row mt-s" data-team-cta hidden><a class="text-link" href="contact.html?interest=organisation">Or talk to us about training for your whole team</a></div>
         </div>
 
-        <div class="sc-plan" data-plan hidden>
+        <div class="sc-plan" data-plan>
           <h3 data-plan-name>Your action plan</h3>
           <p class="muted mt-s">Work on one step at a time, starting at the top. Come back and retake the scorecard in thirty days to see what moved.</p>
           <div class="mt-m" data-plan-items></div>
@@ -203,7 +219,8 @@
     </div>
   </div>
 </footer>
-<script src="asset/js/site.js?v=20261027d" defer></script>
-<script src="asset/js/scorecard.js?v=20261027d" defer></script>
+<a class="wa" href="https://wa.me/2349069888620?text=Hello%20ABConsulting%2C%20I%27d%20like%20to%20ask%20about%20working%20with%20Dr.%20B." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>Chat with us</span></a>
+<script src="asset/js/site.js?v=20261027g" defer></script>
+<script src="asset/js/scorecard.js?v=20261027g" defer></script>
 </body>
 </html>

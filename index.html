@@ -8,6 +8,7 @@
 
 <link rel="canonical" href="https://abconsulting.ng/">
 <meta name="theme-color" content="#062EA1">
+<script>document.documentElement.classList.add('js')</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABConsulting">
 <meta property="og:title" content="ABConsulting | Leadership, accountability and retreats with Dr. Barnabas Amu">
@@ -22,7 +23,7 @@
 <link rel="icon" type="image/png" href="asset/ABCONSULTING.png">
 <link rel="apple-touch-icon" href="asset/ABCONSULTING.png">
 <link rel="preload" href="asset/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="asset/css/site.css?v=20261027d">
+<link rel="stylesheet" href="asset/css/site.css?v=20261027g">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ABConsulting", "url": "https://abconsulting.ng/", "logo": "https://abconsulting.ng/asset/ABCONSULTING.png", "image": "https://abconsulting.ng/asset/img/gacn-retreat-dr-b-speaking.jpg", "slogan": "Developing People. Delivering Possibilities.", "email": "a.barnabas@abconsulting.ng", "telephone": "+2349069888620", "areaServed": "NG", "founder": {"@type": "Person", "name": "Barnabas Amu", "honorificSuffix": "PhD", "alternateName": "Dr. B", "jobTitle": "Founder and Lead Consultant", "sameAs": ["https://www.linkedin.com/in/barnabasamu", "https://www.instagram.com/drbarnabasamu", "https://youtube.com/@drbarnabasamu", "https://www.tiktok.com/@drbarnabas", "https://barnabasamu.substack.com"]}, "sameAs": ["https://www.instagram.com/drbarnabasamu", "https://www.linkedin.com/in/barnabasamu", "https://youtube.com/@drbarnabasamu", "https://www.tiktok.com/@drbarnabas"]}</script>
 </head>
 <body>
@@ -40,9 +41,10 @@
 </header>
 <main id="main">
 <section class="hero">
+  <canvas class="hero__bg-globe" data-globe="bg" aria-hidden="true"></canvas>
   <div class="container hero__grid">
-    <div>
-      <h1>Build leaders and teams that <span style="color: red; text-decoration:solid;">keep showing up.</span></span></h1>
+    <div class="hero__copy">
+      <h1>Build leaders and teams that <span class="accent">keep showing up</span>.</h1>
       <p class="hero__lead">ABConsulting is the leadership and accountability practice of Barnabas Amu, PhD. We help organisations and the people inside them turn their potential into consistent performance.</p>
       <div class="btn-row">
         <a class="btn btn--red" href="scorecard.html">Take the Consistency Scorecard</a>
@@ -53,7 +55,7 @@
       <figure class="photo">
         <img src="asset/img/gacn-retreat-dr-b-speaking.jpg" alt="Dr. Barnabas Amu speaking to participants at the GACN Retreat" width="2000" height="1333" fetchpriority="high" style="object-position:30% center" onerror="this.remove()">
       </figure>
-      <div class="hero__badge"><strong>200<em>+</em></strong><span>people trained</span></div>
+      <div class="hero__badge"><strong><span class="count">200</span><em>+</em></strong><span>people trained</span></div>
       <div class="hero__tally"><figure class="tally" data-tally-live aria-label="Keep showing up: 30 of 30 days marked"><figcaption class="tally__title">Keep showing up</figcaption><ul class="tally__grid" aria-hidden="true"><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li><li class="tally__day is-done"></li></ul><div class="tally__meta" aria-hidden="true"><span>One mark for every day</span><span class="tally__count">Day 30 of 30</span></div></figure></div>
     </div>
   </div>
@@ -70,8 +72,8 @@
       </div>
       <a class="text-link" href="organisations.html">How we work with organisations</a>
     </div>
-    <div class="orgs"><div class="org"><strong>GACN</strong><span>Gas Aggregation Company Nigeria</span></div><div class="org"><strong>NMCN</strong><span>Nursing and Midwifery Council of Nigeria</span></div><div class="org"><strong>NEMA</strong><span>National Emergency Management Agency</span></div><div class="org"><strong>KBS Academy</strong><span>Kingdom Business School</span></div></div>
-    <div class="mt-l"><div class="counters"><div class="counter"><span class="counter__num">7<em>+</em></span><span class="counter__label">Years developing people</span></div><div class="counter"><span class="counter__num">200<em>+</em></span><span class="counter__label">People trained</span></div><div class="counter"><span class="counter__num">5<em>+</em></span><span class="counter__label">Organisations served</span></div><div class="counter"><span class="counter__num"><span data-lecture-count>6</span><em></em></span><span class="counter__label">Monthly lectures in the Becoming Better series</span></div></div></div>
+    <div class="orgs"><div class="org"><span class="org__logo"><img src="asset/img/logo-gacn.png" alt="Gas Aggregation Company Nigeria logo" loading="lazy"></span><strong>GACN</strong><span>Gas Aggregation Company Nigeria</span></div><div class="org"><span class="org__logo"><img src="asset/img/logo-nmcn.png" alt="Nursing and Midwifery Council of Nigeria logo" loading="lazy"></span><strong>NMCN</strong><span>Nursing and Midwifery Council of Nigeria</span></div><div class="org"><span class="org__logo"><img src="asset/img/logo-nema.png" alt="National Emergency Management Agency logo" loading="lazy"></span><strong>NEMA</strong><span>National Emergency Management Agency</span></div><div class="org"><span class="org__logo"><img src="asset/img/logo-kbs.png" alt="Kingdom Business School logo" loading="lazy"></span><strong>KBS Academy</strong><span>Kingdom Business School</span></div></div>
+    <div class="mt-l"><div class="counters"><div class="counter"><span class="counter__num"><span class="count">7</span><em>+</em></span><span class="counter__label">Years developing people</span></div><div class="counter"><span class="counter__num"><span class="count">200</span><em>+</em></span><span class="counter__label">People trained</span></div><div class="counter"><span class="counter__num"><span class="count">5</span><em>+</em></span><span class="counter__label">Organisations served</span></div><div class="counter"><span class="counter__num"><span class="count" data-lecture-count>6</span><em></em></span><span class="counter__label">Monthly lectures in the Becoming Better series</span></div></div></div>
   </div>
 </section>
 
@@ -119,14 +121,15 @@
       </div>
       <a class="btn btn--light" href="better-framework.html">Explore the framework</a>
     </div>
-    <ol class="better">
-      <li><span class="better__letter">B</span><span class="better__step">Step 1</span><span class="better__title">Build Clarity of Vision</span></li>
-      <li><span class="better__letter">E</span><span class="better__step">Step 2</span><span class="better__title">Execute with Discipline</span></li>
-      <li><span class="better__letter">T</span><span class="better__step">Step 3</span><span class="better__title">Take Full Accountability</span></li>
-      <li><span class="better__letter">T</span><span class="better__step">Step 4</span><span class="better__title">Transform Team Performance</span></li>
-      <li><span class="better__letter">E</span><span class="better__step">Step 5</span><span class="better__title">Elevate Leadership Capacity</span></li>
-      <li><span class="better__letter">R</span><span class="better__step">Step 6</span><span class="better__title">Reinvest for Compounding Growth</span></li>
+    <ol class="better better--interactive" data-better aria-label="The six BETTER steps. Choose one to read its summary.">
+      <li><button type="button" aria-pressed="false" data-letter="B" data-name="Build Clarity of Vision" data-anchor="build" data-step="1" data-summary="Know where you are going and why, in words clear enough to guide this week's work."><span class="better__letter">B</span><span class="better__step">Step 1</span><span class="better__title">Build Clarity of Vision</span></button></li>
+      <li><button type="button" aria-pressed="false" data-letter="E" data-name="Execute with Discipline" data-anchor="execute" data-step="2" data-summary="Decide the minimum daily action in advance, so progress continues on hard days."><span class="better__letter">E</span><span class="better__step">Step 2</span><span class="better__title">Execute with Discipline</span></button></li>
+      <li><button type="button" aria-pressed="false" data-letter="T" data-name="Take Full Accountability" data-anchor="accountability" data-step="3" data-summary="Own the result, track it honestly and let someone you trust see the record."><span class="better__letter">T</span><span class="better__step">Step 3</span><span class="better__title">Take Full Accountability</span></button></li>
+      <li><button type="button" aria-pressed="false" data-letter="T" data-name="Transform Team Performance" data-anchor="team" data-step="4" data-summary="Build trust and shared standards, so the team performs well even when its strongest member is away."><span class="better__letter">T</span><span class="better__step">Step 4</span><span class="better__title">Transform Team Performance</span></button></li>
+      <li><button type="button" aria-pressed="false" data-letter="E" data-name="Elevate Leadership Capacity" data-anchor="leadership" data-step="5" data-summary="Grow how leaders decide, communicate and develop the people coming up behind them."><span class="better__letter">E</span><span class="better__step">Step 5</span><span class="better__title">Elevate Leadership Capacity</span></button></li>
+      <li><button type="button" aria-pressed="false" data-letter="R" data-name="Reinvest for Compounding Growth" data-anchor="reinvest" data-step="6" data-summary="Put part of every gain back into people and systems, then raise the vision and go again."><span class="better__letter">R</span><span class="better__step">Step 6</span><span class="better__title">Reinvest for Compounding Growth</span></button></li>
     </ol>
+    <div class="better__panel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -135,22 +138,30 @@
     <div>
       <span class="label">The Consistency Scorecard</span>
       <h2>How consistent are you, or your team, right now?</h2>
-      <p>Answer 18 quick questions and see your score across all six BETTER steps. You'll find out where you are strongest, which step is holding you back and what to do about it this month.</p>
+      <p>Answer 18 quick questions and see your score across all six BETTER steps. You'll find out where you are strongest, which step is holding you back and what to do about it this month. Start with the first question right here.</p>
       <div class="btn-row">
         <a class="btn btn--red" href="scorecard.html">Take the Scorecard</a>
         <span class="muted">Free. About five minutes. For individuals and for teams.</span>
       </div>
     </div>
-    <div class="gauge" aria-label="Example scorecard result">
-      <div class="gauge__top"><span class="gauge__title">Example result</span><span class="gauge__score">68<small>/100</small></span></div>
-      <ul class="bars">
-        <li><b>B</b><span class="bar"><i style="width:80%"></i></span><span>80</span></li>
-        <li><b>E</b><span class="bar"><i style="width:58%"></i></span><span>58</span></li>
-        <li><b>T</b><span class="bar"><i class="is-low" style="width:42%"></i></span><span>42</span></li>
-        <li><b>T</b><span class="bar"><i style="width:71%"></i></span><span>71</span></li>
-        <li><b>E</b><span class="bar"><i style="width:75%"></i></span><span>75</span></li>
-        <li><b>R</b><span class="bar"><i style="width:83%"></i></span><span>83</span></li>
-      </ul>
+    <div class="teaser" data-teaser>
+      <div class="teaser__top">
+        <span class="teaser__count">Question 1 of 18</span>
+        <div class="teaser__mode" role="group" aria-label="Who are you answering for?">
+          <button type="button" data-teaser-mode="self" aria-pressed="true">For myself</button>
+          <button type="button" data-teaser-mode="team" aria-pressed="false">For my team</button>
+        </div>
+      </div>
+      <span class="teaser__step"><b>B</b>Step 1: Build Clarity of Vision</span>
+      <p class="teaser__q" data-self="I can describe where I want to be in three years in one clear sentence." data-team="Our leadership team describes where the organisation is going in the same way.">I can describe where I want to be in three years in one clear sentence.</p>
+      <div class="teaser__scale">
+        <a href="scorecard.html?mode=self&amp;a1=1#scorecard" data-v="1"><b>1</b>Never</a>
+        <a href="scorecard.html?mode=self&amp;a1=2#scorecard" data-v="2"><b>2</b>Rarely</a>
+        <a href="scorecard.html?mode=self&amp;a1=3#scorecard" data-v="3"><b>3</b>Sometimes</a>
+        <a href="scorecard.html?mode=self&amp;a1=4#scorecard" data-v="4"><b>4</b>Often</a>
+        <a href="scorecard.html?mode=self&amp;a1=5#scorecard" data-v="5"><b>5</b>Always</a>
+      </div>
+      <p class="teaser__note">Pick an answer to carry on with question 2.</p>
     </div>
   </div>
 </section>
@@ -314,6 +325,9 @@
     </div>
   </div>
 </footer>
-<script src="asset/js/site.js?v=20261027d" defer></script>
+<a class="wa" href="https://wa.me/2349069888620?text=Hello%20ABConsulting%2C%20I%27d%20like%20to%20ask%20about%20working%20with%20Dr.%20B." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>Chat with us</span></a>
+<script src="asset/js/site.js?v=20261027g" defer></script>
+<script src="asset/js/globe-land.js?v=20261027g" defer></script>
+<script src="asset/js/globe.js?v=20261027g" defer></script>
 </body>
 </html>
