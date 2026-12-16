@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AB Consulting CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AB Consulting home"><span class="brand-mark">AB</span><span>AB Consulting <small>Content Studio</small></span></a>
+      <div id="user-tools" class="user-tools" hidden><span id="user-email"></span><button id="sign-out" class="button button--quiet" type="button">Sign out</button></div>
+    </header>
+
+    <section id="setup-panel" class="panel" hidden>
+      <span class="eyebrow">One-time setup</span><h1>Connect the CMS</h1>
+      <p>Add the AB Consulting Supabase project URL and publishable/anon key to <code>cms/config.js</code>. This page uses the public key and database access rules; never use a service-role key in browser code.</p>
+      <p class="muted">After connecting, sign in with the administrator account that has been added to <code>public.cms_admins</code>.</p>
+    </section>
+
+    <section id="login-panel" class="panel login-panel" hidden>
+      <span class="eyebrow">Secure access</span><h1>Sign in to manage content</h1>
+      <form id="login-form" class="stack">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="welcome"><div><span class="eyebrow">Editorial workspace</span><h1>Manage the site</h1><p>Changes are saved as drafts until you publish them.</p></div><button id="new-record" class="button" type="button">New item</button></div>
+      <nav id="sections" class="tabs" aria-label="Content type">
+        <button class="tab is-active" data-section="cms_pages">Pages</button>
+        <button class="tab" data-section="cms_publications">Research</button>
+        <button class="tab" data-section="cms_indicators">Indicators</button>
+      </nav>
+      <div class="workspace-grid">
+        <section class="list-panel" aria-label="Content list">
+          <div class="list-heading"><h2 id="list-title">Pages</h2><button id="refresh-list" class="icon-button" type="button" aria-label="Refresh list">↻</button></div>
+          <div id="record-list" class="record-list"></div>
+        </section>
+        <section class="editor-panel" aria-label="Content editor">
+          <div id="editor-empty" class="editor-empty"><span class="editor-icon">✳</span><h2>Select an item</h2><p>Choose content from the list or create a new item.</p></div>
+          <form id="editor-form" class="stack" hidden></form>
+        </section>
+      </div>
+      <p id="workspace-message" class="message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -16,7 +16,7 @@ The current `src/pages`, `content/` Markdown files and `content/indicators.json`
 1. Create or select the AB Consulting Supabase project.
 2. Open **SQL Editor** in the Supabase dashboard.
 3. Run `migrations/202612160001_initial_cms.sql`.
-4. Create the first user in **Authentication  Users**.
+4. Create the first user in **Authentication → Users**.
 5. Copy that user's UUID and run the provisioning statement at the end of the migration with the UUID filled in.
 
 The `cms_admins` table has no client-side insert policy. This prevents someone from granting themselves admin access through the public site.
@@ -29,12 +29,14 @@ The `cms_admins` table has no client-side insert policy. This prevents someone f
 - Keep the Supabase **service-role key** private. It must never be added to the site, GitHub Pages, or browser JavaScript.
 - The browser CMS will use only the project's URL and publishable/anon key; row-level security enforces access.
 
-## Next implementation steps
+## Connect the editor
 
-1. Connect the admin interface to Supabase Auth and these tables.
-2. Import the existing research editions and indicator data without changing the current live site.
-3. Add preview and publish actions, then switch the public site to read published records.
-4. Configure the project's URL and publishable key as public-site build settings.
+The first editor is in `cms/`. It supports signing in, creating and editing pages and research, managing indicator values, draft/review/published states, and archiving. It checks `cms_admins` after login; the database policies remain the authority for every read and write.
+
+1. Copy `cms/config.example.js` to `cms/config.js` and set the AB Consulting project's URL and publishable/anon key. `cms/config.js` is ignored by Git.
+2. Apply the migration and provision the administrator as described above.
+3. Build and preview `/cms/` before connecting public-site content.
+4. Import the existing research editions and indicator data without changing the current live site.
+5. Add preview and publish actions, then switch the public site to read published records.
 
 The live-site switch should happen only after the preview shows matching page content, publication pages, indicators and redirects.
-
