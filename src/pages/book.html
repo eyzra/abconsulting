@@ -1,0 +1,80 @@
+<!--meta {
+  "title": "Book a session with Dr B",
+  "description": "Request a One on One Clarity Session with Dr Barnabas Amu, or a place on the Personal or Community Accountability Program. Choose online or in person and we'll confirm your time within 24 hours.",
+  "og_image": "gacn-retreat-dr-b-speaking.jpg"
+} -->
+<section class="page-hero">
+  <div class="container">
+    <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Book a session</li></ol>
+    <div class="page-hero__grid">
+      <div>
+        <h1>Book a session with Dr B</h1>
+        <p class="page-hero__lead">Book a One on One Clarity Session directly, or tell us which other session you want and when suits you. We'll confirm a time by email or WhatsApp within 24 hours.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>With</dt><dd>Dr Barnabas Amu, one to one</dd></div>
+        <div><dt>Where</dt><dd>Online from anywhere, or in person in Nigeria</dd></div>
+        <div><dt>Reply</dt><dd>Within 24 hours</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <h2 class="h-md">What happens next</h2>
+      <ol class="steps mt-m">
+        <li><div><h3>Send your request</h3><p>Choose a session and give us a few times that work for you.</p></div></li>
+        <li><div><h3>We confirm your time</h3><p>Dr B's team replies within 24 hours by email or WhatsApp with a confirmed slot and the details you need.</p></div></li>
+        <li><div><h3>Meet Dr B</h3><p>Your session runs online or in person, focused on what you told us you want to work on.</p></div></li>
+      </ol>
+      <div class="mt-l">
+        <h2 class="h-sm">Booking for a team?</h2>
+        <p class="muted mt-s">Retreats, executive training and speaking go through an enquiry, so we can plan around your organisation.</p>
+        <div class="btn-row mt-m"><a class="btn btn--line" href="contact.html?interest=organisation">Make an organisation enquiry</a></div>
+      </div>
+    </div>
+
+    <div id="form">
+      <div class="sc-next sc-next--flush on-dark mb-m">
+        <h3>Booking a One on One Clarity Session?</h3>
+        <p>Clarity Sessions have their own booking form. It takes a couple of minutes.</p>
+        <div class="btn-row"><a class="btn btn--red" href="https://form.jotform.com/262915746039566" target="_blank" rel="noopener">Book a Clarity Session</a></div>
+      </div>
+      <h2 class="h-md mb-m">Request any other session</h2>
+      <p class="notice notice--error" data-form-error role="alert" hidden></p>
+      <form class="form" action="{{FORM}}" method="post" data-contact-form>
+        <input type="hidden" name="form_type" value="booking"><input type="hidden" name="_subject" value="New session booking request from abconsulting.ng">
+        <div class="field">
+          <label for="b-session">Which session?</label>
+          <select id="b-session" name="session">
+            <option value="Personal Accountability Program" data-key="pap" selected>Personal Accountability Program</option>
+            <option value="Community Accountability Program" data-key="cap">Community Accountability Program</option>
+            <option value="Not sure yet" data-key="other">Not sure yet, help me choose</option>
+          </select>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+          <div class="field"><label for="b-email">Email address</label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="b-phone">Phone or WhatsApp</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+          <div class="field">
+            <label for="b-format">Online or in person?</label>
+            <select id="b-format" name="format">
+              <option value="Online" selected>Online</option>
+              <option value="In person">In person</option>
+              <option value="Either">Either works for me</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="b-preferred">Days and times that suit you</label><input id="b-preferred" name="preferred" type="text" maxlength="200" required placeholder="For example: weekday evenings, or Saturday 7 November in the morning"></div>
+        <div class="field"><label for="b-message">What would you like to work on? <span class="opt">(optional)</span></label><textarea id="b-message" name="message" maxlength="5000" placeholder="A few lines about where you are and what you want from the session"></textarea></div>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="btn-row"><button class="btn btn--red" type="submit">Send booking request</button></div>
+        <p class="form__note">We use your details only to arrange your session.</p>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+{
+  "_how_to_update": "Add the newest reading to the end of each 'series' list and update 'value', 'as_of' and 'dir'. The homepage dashboard and the indicator bar read from this file.",
+  "indicators": [
+    {"key": "inflation", "label": "Headline inflation", "value": "14.63%", "as_of": "Sep 2026", "dir": "down", "good": "down",
+     "labels": ["Sep 25","Oct","Nov","Dec","Jan 26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep 26"],
+     "series": [18.02,16.05,14.45,15.15,15.10,15.06,15.38,15.69,15.93,15.91,15.43,15.39,14.63], "source": "NBS"},
+    {"key": "naira", "label": "Naira per US$", "value": "₦1,349", "as_of": "Nov 6, 2026", "dir": "down", "good": "down",
+     "labels": ["Jan 1","Jul 31","Sep 30","Oct 21","Oct 22","Oct 23","Oct 30","Nov 6"],
+     "series": [1446,1369,1329.5,1337,1365,1370,1346,1349], "source": "CBN NFEM", "note": "Lower is a stronger naira"},
+    {"key": "mpr", "label": "Policy rate", "value": "23%", "as_of": "Since Sep 22", "dir": "flat", "good": "down",
+     "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],
+     "series": [27,26.5,26.5,26.5,26.5,26.5,26.5,26.5,23,23,23], "source": "CBN MPC"},
+    {"key": "reserves", "label": "External reserves", "value": "$55.22bn", "as_of": "Oct 30, 2026", "dir": "up", "good": "up",
+     "labels": ["Jan","Sep","Oct"], "series": [45.56,54.93,55.22], "source": "CBN"},
+    {"key": "food", "label": "Food inflation", "value": "19.59%", "as_of": "Sep 2026", "dir": "down", "good": "down",
+     "labels": ["Sep 25","Sep 26"], "series": [20.16,19.59], "source": "NBS"},
+    {"key": "pmi", "label": "Stanbic IBTC PMI", "value": "55.7", "as_of": "Oct 2026", "dir": "down", "good": "up",
+     "labels": ["Sep","Oct"], "series": [56.4,55.7], "source": "Stanbic IBTC"},
+    {"key": "asi", "label": "NGX All-Share", "value": "248,877", "as_of": "Nov 6, 2026", "dir": "down", "good": "up",
+     "labels": ["Oct 23","Oct 30","Nov 6"], "series": [244956.94,254299.49,248877.22], "source": "NGX"},
+    {"key": "gdp", "label": "GDP growth", "value": "4.43%", "as_of": "Q2 2026", "dir": "up", "good": "up",
+     "labels": ["Q1 26","Q2 26"], "series": [3.89,4.43], "source": "NBS"}
+  ]
+}

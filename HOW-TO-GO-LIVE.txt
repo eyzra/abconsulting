@@ -1,0 +1,143 @@
+AB CONSULTING WEBSITE: GOING LIVE AND PUBLISHING EACH WEEK
+
+The website now builds itself. You keep the source files in GitHub, and every time
+you add or change a file, GitHub runs build.py and puts the new site on abconsulting.ng
+within about two minutes. You never upload finished HTML again.
+
+WHAT IS IN THIS FOLDER
+  build.py                  turns everything below into the website
+  src/pages/                one file per page (home, research, about, programmes...)
+  src/static/               CSS, JavaScript, fonts, images, CNAME
+  content/clear-signal/     one .md file per Clear Signal brief
+  content/beyond-the-model/ one .md file per Beyond the Model report
+  content/indicators.json   the eight numbers on the homepage dashboard and the live ticker
+  .github/workflows/        the instructions GitHub follows to build and publish
+
+
+PART 1. ONE-TIME SETUP
+
+1. Put the source in your repository
+   a. Open your local copy of the repository that serves abconsulting.ng.
+   b. Delete the old site files, keeping the hidden .git folder.
+   c. Extract abconsulting-website-source.zip into the repository folder, so build.py
+      sits at the top level. Make sure the hidden folder .github comes across.
+   d. Commit and push:
+        git add -A
+        git commit -m "Research-led AB Consulting website"
+        git push
+
+2. Switch GitHub Pages to Actions
+   On github.com open the repository, then Settings, then Pages.
+   - Source: choose "GitHub Actions" (it used to say "Deploy from a branch").
+   - Custom domain: abconsulting.ng, and tick "Enforce HTTPS".
+   Then open the Actions tab. You will see "Build and publish the website" running.
+   A green tick means the site is live. A red cross means something in a file needs
+   fixing: click it, open the "Build the site" step and read the last line. It names
+   the file and the problem.
+
+3. Forms (Formspree)
+   Every form sends to https://formspree.io/f/xrppqrej, labelled by form_type:
+     booking, contact, scorecard, clear-signal-subscribe
+   a. In Formspree, set the notification email to a.barnabas@abconsulting.ng.
+   b. Send one test from each form after launch. Confirm the form by email if asked.
+   c. The free plan allows 50 submissions a month across all forms. Clear Signal sign-ups
+      count towards that. Upgrade when the list grows.
+
+4. Sending Clear Signal by email
+   The website publishes Clear Signal and collects subscribers. Sending the email is done
+   from a mailing tool. Two easy options:
+   - Substack or Mailchimp: export the subscriber emails from Formspree each week, add them
+     to the list, and paste the brief into a new email with a link to the web page.
+   - Mailchimp RSS campaign: point it at https://abconsulting.ng/feed.xml and it emails
+     every new edition automatically on Friday.
+
+
+PART 2. PUBLISHING CLEAR SIGNAL EVERY FRIDAY (about five minutes)
+
+You can do all of this on github.com from a laptop or phone. No software needed.
+
+1. Open the repository on github.com and go into content/clear-signal.
+2. Open _TEMPLATE.md and copy everything in it.
+3. Go back to content/clear-signal, click "Add file", then "Create new file".
+4. Name the file with the date and a short title, for example:
+     2026-11-13-what-the-mpc-did-next.md
+5. Paste the template and fill it in:
+     title, date, issue number, dek (the one or two sentence summary),
+     tags, and the four "figure:" lines (Label | Value | When | up/down/flat).
+   Write the brief under the --- line. Use ## for section headings, a dash at the start
+   of a line for a bullet, and **double stars** for bold.
+6. Leave "status: draft" while Dr Lilian reviews it. Drafts never appear on the live site.
+7. When she approves, change it to "status: published" and click "Commit changes".
+
+Two minutes later, without anyone touching anything else:
+  - the brief has its own page
+  - it sits at the top of the Clear Signal archive and the Insights page
+  - the homepage cards and the indicator bar under the hero show it
+  - feed.xml and sitemap.xml include it
+
+Beyond the Model works the same way in content/beyond-the-model. It also takes a
+subtitle, a reading time and an image (any file name from src/static/asset/img).
+
+Charts: inside an edition, a block that starts with ```chart and ends with ``` becomes
+an animated chart. The template shows the format. Types are line, bar and step.
+
+Fixing a mistake after publishing: open the file on github.com, click the pencil icon,
+correct it and commit. The page updates in two minutes.
+
+
+PART 2B. UPDATING THE SIGNAL BOARD (two minutes, when a new figure is released)
+
+The homepage dashboard, the hero widgets and the live ticker read from
+content/indicators.json. These are public figures, so they show on the live site
+even before any edition is published.
+1. Open content/indicators.json on github.com and click the pencil icon.
+2. Find the indicator (inflation, naira, mpr, reserves, food, pmi, asi, gdp).
+3. Add the new reading to the end of "series" and its date to the end of "labels".
+4. Update "value" (as you want it shown, for example "14.2%"), "as_of" and "dir"
+   (up, down or flat). "good" says which direction is good news: green or ember.
+5. Commit. Keep the commas and quote marks exactly as they are; if the build fails,
+   the Actions tab names the line.
+
+
+PART 3. THE FOUR LAUNCH EDITIONS
+
+Four editions are drafted and waiting for Dr Lilian's review:
+  content/clear-signal/2026-10-23-the-nairas-worst-day-in-eighteen-months.md
+  content/clear-signal/2026-10-30-reserves-keep-rising-at-a-slower-pace.md
+  content/clear-signal/2026-11-06-fuel-costs-bite-as-markets-pull-back.md
+  content/beyond-the-model/2026-11-07-the-price-level-problem.md
+Each lists its sources at the end. Check every figure against the source before
+publishing, then change status to published.
+Until at least one edition is published, the homepage shows a "first editions are on
+their way" panel with a subscribe button in place of the cards.
+
+
+PART 4. OTHER EDITS
+
+  Pages:        edit the file in src/pages. The top block sets the title and description.
+  Menus/footer: edit NAV and footer() in build.py.
+  Lectures:     edit LECTURES in build.py (YouTube video ID, month, title, link).
+                The lecture count updates itself after the last Sunday of each month.
+  Colours/fonts: src/static/asset/css/site.css
+  After changing CSS or JS, raise VERSION in build.py so browsers fetch the new files.
+
+  To preview on your own computer (needs Python 3):
+    python3 build.py --drafts
+  then open dist/index.html in a browser. --drafts shows unpublished editions with a
+  yellow "Draft for review" label.
+
+Old addresses keep working: organisations.html, individuals.html and
+executive-training.html forward to their new pages.
+
+In Google Search Console, submit https://abconsulting.ng/sitemap.xml once after launch.
+
+
+PART 5. THE BRAND
+
+  Colours, fonts and logos follow the December 2026 identity:
+  Ember Orange #E04217, Deep Oxblood #470912, Onyx #201C1B, Pure White #FBFBFB,
+  with Fresh Lime, Vivid Violet, Soft Peach and Midnight Navy as accents.
+  Headlines use Cottorway Pro and body text uses TBJ Cinea Sans. Both font files sit in
+  src/static/asset/fonts. Check the licence for each covers use on a public website.
+  Logo files for the site live in src/static/asset/brand. The header and footer logo
+  is src/partials/logo.svg and the small mark is src/partials/icon.svg.
