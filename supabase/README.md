@@ -16,7 +16,7 @@ The current `src/pages`, `content/` Markdown files and `content/indicators.json`
 1. Create or select the AB Consulting Supabase project.
 2. Open **SQL Editor** in the Supabase dashboard.
 3. Run `migrations/202612160001_initial_cms.sql`.
-4. Create the first user in **Authentication → Users**.
+4. Create the first user in **Authentication  Users**.
 5. Copy that user's UUID and run the provisioning statement at the end of the migration with the UUID filled in.
 
 The `cms_admins` table has no client-side insert policy. This prevents someone from granting themselves admin access through the public site.
@@ -40,3 +40,4 @@ The first editor is in `cms/`. It supports signing in, creating and editing page
 5. Add preview and publish actions, then switch the public site to read published records.
 
 The live-site switch should happen only after the preview shows matching page content, publication pages, indicators and redirects.
+

@@ -74,7 +74,7 @@
   }
 
   async function loadRecords() {
-    say("Loading…");
+    say("Loading.");
     list.replaceChildren();
     const orderColumn = section === "cms_indicators" ? "key" : "updated_at";
     let query = client.from(sections[section].table).select("*").order(orderColumn, { ascending: section === "cms_indicators" });
@@ -90,7 +90,7 @@
       const button = document.createElement("button");
       button.type = "button"; button.className = `record${current?.id === record.id || current?.key === record.key ? " is-active" : ""}`;
       const title = document.createElement("strong"); title.textContent = record.title || record.label || record.slug || record.key;
-      const meta = document.createElement("small"); meta.textContent = section === "cms_indicators" ? record.value : `${record.status || "indicator"} · ${record.slug || record.key}`;
+      const meta = document.createElement("small"); meta.textContent = section === "cms_indicators" ? record.value : `${record.status || "indicator"} � ${record.slug || record.key}`;
       button.append(title, meta); button.addEventListener("click", () => openRecord(record)); list.append(button);
     });
     say("");
@@ -184,7 +184,7 @@
   }
 
   $("#login-form").addEventListener("submit", async (event) => {
-    event.preventDefault(); say("Signing in…", $("#login-message"));
+    event.preventDefault(); say("Signing in.", $("#login-message"));
     const values = new FormData(event.currentTarget);
     const { data, error } = await client.auth.signInWithPassword({ email: values.get("email"), password: values.get("password") });
     if (error) { say(error.message, $("#login-message")); return; }
@@ -203,3 +203,4 @@
   client.auth.onAuthStateChange((_event, session) => { awaitSession = session; void showSession(session); });
   client.auth.getSession().then(({ data }) => { awaitSession = data.session; void showSession(data.session); });
 })();
+

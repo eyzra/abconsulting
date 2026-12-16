@@ -147,3 +147,4 @@ create policy "CMS admins manage media" on storage.objects
 
 -- Provision the first administrator after creating their Supabase Auth user:
 -- insert into public.cms_admins (user_id) values ('<auth-user-uuid>');
+

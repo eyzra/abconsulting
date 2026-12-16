@@ -4,3 +4,4 @@ window.AB_CMS_CONFIG = {
   supabaseUrl: "https://your-project-ref.supabase.co",
   supabaseAnonKey: "your-supabase-publishable-or-anon-key"
 };
+
