@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 14695)
-Total output lines: 1022
-
 #!/usr/bin/env python3
 """Builds the AB Consulting website.
 
@@ -441,7 +438,181 @@ def signal_bar(eds):
         return ""
     li = "".join(items[:10])
     return (f'<section class="signal" aria-label="Latest economic indicators from Clear Signal"><a class="signal__tag" href="clear-signal.html">'
-            f'<i aria-hidden="true"></i>Clear Signal</a><div class="s…2695 tokens truncated…[0]:.1f},{h} Z"
+            f'<i aria-hidden="true"></i>Clear Signal</a><div class="signal__track"><ul>{li}</ul><ul aria-hidden="true">{li}</ul></div></section>')
+
+
+def archive(eds, kind):
+    rows = [e for e in eds if e["kind"] == kind]
+    if not rows:
+        return ('<div class="empty"><strong>No editions yet.</strong><p>The first edition publishes soon. '
+                'Subscribe to Clear Signal and you will hear the day it does.</p></div>')
+    out = []
+    for e in rows:
+        tags = "".join(f"<li>{esc(t)}</li>" for t in e["tags"])
+        out.append(f'<li><a href="{e["file"]}"><span class="arch__no">{("No. " + esc(e["issue"])) if e.get("issue") else ""}</span>'
+                   f'<time datetime="{e["date"]}">{nice_date(e["d"])}</time><span class="arch__main"><strong>{esc(e["title"])}{draft_badge(e)}</strong>'
+                   f'<span>{esc(e["dek"])}</span><ul class="tags">{tags}</ul></span><span class="arch__go">{ARROW_R}</span></a></li>')
+    return f'<ol class="archive">{"".join(out)}</ol>'
+
+
+def insights_all(eds):
+    if not eds:
+        return home_insights(eds)
+    tags = sorted({t for e in eds for t in e["tags"]})
+    filt = ('<div class="search glass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+            '<label class="visually-hidden" for="insight-q">Search insights</label><input id="insight-q" type="search" placeholder="Search inflation, naira, policy rate..." data-insight-q autocomplete="off">'
+            '<span class="search__count" data-insight-count aria-live="polite"></span></div>'
+            '<div class="filters" role="group" aria-label="Filter insights">'
+            '<button type="button" aria-pressed="true" data-filter="all">All</button>'
+            '<button type="button" aria-pressed="false" data-filter="beyond-the-model">Beyond the Model</button>'
+            '<button type="button" aria-pressed="false" data-filter="clear-signal">Clear Signal</button></div>')
+    cards = "".join(edition_card(e, "lg" if e["kind"] == "beyond-the-model" else "sm") for e in eds)
+    return f'{filt}<div class="insight-list" data-insight-list>{cards}</div>'
+
+
+def subscribe_box(source):
+    return f'''<form class="subscribe glass" action="{FORMSPREE}" method="POST" data-subscribe>
+  <input type="hidden" name="form_type" value="clear-signal-subscribe">
+  <input type="hidden" name="_subject" value="New Clear Signal subscriber">
+  <input type="hidden" name="source" value="{esc(source)}">
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+  <div class="subscribe__copy"><span class="label">Stay in the loop</span><h2>The week&rsquo;s economy, in five minutes</h2><p>Clear Signal lands every Friday. One written brief from Dr Lilian Onose Okpeku and the Research &amp; Insight team. Free.</p></div>
+  <div class="subscribe__fields"><label class="visually-hidden" for="sub-{esc(source)}">Email address</label>
+  <input id="sub-{esc(source)}" type="email" name="email" required placeholder="Your email address" autocomplete="email">
+  <button class="btn btn--red" type="submit">Subscribe</button>
+  <p class="subscribe__msg" data-subscribe-msg role="status"></p></div>
+</form>'''
+
+
+def edition_page(e, eds):
+    is_btm = e["kind"] == "beyond-the-model"
+    pub = e["pub"]
+    toc = ""
+    if e["toc"]:
+        toc = '<nav class="toc" aria-label="In this edition"><span>In this edition</span><ol>' + "".join(f'<li><a href="#{sid}">{inline(t)}</a></li>' for sid, t in e["toc"]) + "</ol></nav>"
+    url = f"{SITE}/{e['file']}"
+    share = (f'<div class="share"><span>Share</span>'
+             f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={url}" target="_blank" rel="noopener">LinkedIn</a>'
+             f'<a href="https://twitter.com/intent/tweet?url={url}&amp;text={esc(e["title"])}" target="_blank" rel="noopener">X</a>'
+             f'<a href="https://wa.me/?text={esc(e["title"])}%20{url}" target="_blank" rel="noopener">WhatsApp</a>'
+             f'<button type="button" data-copy-link="{url}">Copy link</button></div>')
+    more = [x for x in eds if x is not e][:3]
+    more_html = ""
+    if more:
+        more_html = ('<section class="section section--paper"><div class="container"><div class="section-head section-head--split"><div><span class="label">Keep reading</span>'
+                     '<h2>More from Research &amp; Insight</h2></div><a class="text-link" href="insights.html">All insights</a></div>'
+                     f'<div class="insight-row">{"".join(edition_card(x) for x in more)}</div></div></section>')
+    hero_img = ""
+    if is_btm and e.get("image"):
+        hero_img = f'<div class="ed-hero__img"><img src="asset/img/{e["image"]}" alt="" fetchpriority="high"></div>'
+    sub = f'<p class="ed-hero__sub">{esc(e["subtitle"])}</p>' if e.get("subtitle") else ""
+    draft = ""
+    if e["status"] != "published":
+        draft = '<div class="draft-bar" role="note"><strong>Draft for review.</strong> This edition is waiting for sign-off from Research &amp; Insight. It will not appear on the live site until its status is set to published.</div>'
+    no = f'No. {esc(e["issue"])}' if e.get("issue") else ""
+    body = f'''<div class="progress" aria-hidden="true"><i data-progress></i></div>
+{draft}
+<article class="ed ed--{e["kind"]}">
+  <header class="ed-hero{" ed-hero--dark on-dark" if is_btm else ""}">
+    {hero_img}
+    <div class="container ed-hero__inner">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="insights.html">Insights</a><span aria-hidden="true">/</span><a href="{pub["hub"]}">{pub["name"]}</a></nav>
+      <p class="ed-hero__kicker"><span class="pubmark pubmark--{e["kind"]}">{pub["name"]}</span><span>{no}</span></p>
+      <h1>{esc(e["title"])}</h1>
+      {sub}
+      <p class="ed-hero__dek">{esc(e["dek"])}</p>
+      {byline(e)}
+    </div>
+  </header>
+  <div class="container">{kpis(e)}</div>
+  <div class="container ed-body">
+    <aside class="ed-aside">{toc}{share}</aside>
+    <div class="prose ed-prose">{e["html"]}
+      <div class="ed-end">{share}<p class="fine">Clear Signal and Beyond the Model are produced by the Research &amp; Insight unit of AB Consulting. Our analysis is independent. Figures are drawn from the official sources listed in each edition. Nothing here is investment advice.</p></div>
+    </div>
+  </div>
+</article>
+<section class="section section--tight"><div class="container">{subscribe_box(e["file"])}</div></section>
+{more_html}'''
+    meta = {"title": e["title"] + f" | {pub['name']}", "description": e["dek"], "nav": "research",
+            "sub": "btm" if is_btm else "cs", "og_image": e.get("image", "team-lilian.jpg"), "noindex": e["status"] != "published",
+            "jsonld": {"@context": "https://schema.org", "@type": "Report" if is_btm else "NewsArticle", "headline": e["title"],
+                       "datePublished": e["date"], "description": e["dek"],
+                       "author": {"@type": "Person", "name": e.get("author", "AB Consulting")},
+                       "publisher": {"@type": "Organization", "name": "AB Consulting", "logo": {"@type": "ImageObject", "url": f"{SITE}/asset/brand/icon-512.png"}},
+                       "isPartOf": {"@type": "Periodical", "name": pub["name"]}}}
+    return meta, body
+
+
+# �� Shared fragments ��
+def lectures():
+    play = '<span class="lecture__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>'
+    cards = "".join(
+        f'<a class="lecture" href="{url}" target="_blank" rel="noopener">'
+        f'<span class="lecture__thumb"><span class="lecture__fallback">{title}</span>'
+        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">{play}</span>'
+        f'<span class="lecture__meta"><span class="lecture__month">{month} lecture</span><span class="lecture__title">{title}</span></span></a>'
+        for vid, month, title, url in LECTURES)
+    return f'<div class="lectures">{cards}</div>'
+
+
+def ticker():
+    li = "".join(f"<li>{t}</li>" for t in TICKER_ITEMS)
+    return (f'<section class="ticker" aria-label="What we do and who we have worked with"><div class="ticker__track">'
+            f'<ul class="ticker__list">{li}</ul><ul class="ticker__list" aria-hidden="true">{li}</ul></div></section>')
+
+
+def orgs():
+    def mark(a, b, logo):
+        return f'<img src="asset/img/{logo}" alt="{b} logo" loading="lazy">' if logo else f'<i class="org__mono" aria-hidden="true">{a[:2] if a != "BudgIT" else "B"}</i>'
+    cells = "".join(f'<div class="org"><span class="org__logo">{mark(a, b, logo)}</span><strong>{a}</strong><span>{b}</span></div>' for a, b, logo in ORGS)
+    return f'<div class="orgs">{cells}</div>'
+
+
+def counters():
+    def n(v, l):
+        return f'<span class="count" data-lecture-count>{v}</span>' if "lectures" in l else f'<span class="count">{int(v):,}</span>'
+    cells = "".join(f'<div class="counter"><span class="counter__num">{n(v, l)}<em>{plus}</em></span><span class="counter__label">{l}</span></div>' for v, plus, l in COUNTERS)
+    return f'<div class="counters">{cells}</div>'
+
+
+def social_list(extra_class=""):
+    items = "".join(f'<li><a href="{u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{nm}</a></li>' for nm, u, p in SOCIAL)
+    return f'<ul class="social {extra_class}">{items}</ul>'
+
+
+def tally(title, done, modes, caption):
+    done = int(done)
+    modes = modes.split(",") if modes else []
+    cls = "tally" + "".join(f" tally--{m}" for m in modes if m in ("flat", "dark"))
+    live = ' data-tally-live' if "live" in modes else ""
+    cells = "".join(f'<li class="tally__day{" is-done" if i < done else ""}"></li>' for i in range(30))
+    return (f'<figure class="{cls}"{live} aria-label="{title}: {done} of 30 days marked">'
+            f'<figcaption class="tally__title">{title}</figcaption>'
+            f'<ul class="tally__grid" aria-hidden="true">{cells}</ul>'
+            f'<div class="tally__meta" aria-hidden="true"><span>{caption}</span><span class="tally__count">Day {done} of 30</span></div></figure>')
+
+
+
+# �� Indicators: the live numbers behind the homepage dashboard ��
+def load_indicators():
+    p = CONTENT / "indicators.json"
+    if not p.exists():
+        return []
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return data.get("indicators", [])
+
+
+def sparkline(series, w=220, h=56, cls="spark", fill=True):
+    if not series:
+        return ""
+    lo, hi = min(series), max(series)
+    span = (hi - lo) or 1
+    pad = 4
+    n = len(series)
+    pts = [(pad + (w - 2 * pad) * (i / max(1, n - 1)), pad + (h - 2 * pad) * (1 - (v - lo) / span)) for i, v in enumerate(series)]
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = d + f" L{pts[-1][0]:.1f},{h} L{pts[0][0]:.1f},{h} Z"
     lx, ly = pts[-1]
     a = f'<path class="spark__area" d="{area}"/>' if fill else ""
     return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{a}'
@@ -848,4 +1019,3 @@ def build():
 
 if __name__ == "__main__":
     build()
-
