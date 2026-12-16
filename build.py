@@ -43,7 +43,7 @@ PUBS = {
                          "desc": "Our flagship report, founded by Dr Lilian Onose Okpeku, on how people and markets behave behind the numbers."},
 }
 
-# ── Navigation ──
+# �� Navigation ��
 NAV = [
     {"key": "research", "label": "Research &amp; Insight", "type": "mega", "cols": [
         {"head": "Research &amp; Insight", "href": "research.html", "items": [
@@ -138,7 +138,7 @@ def nice_date(d):
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 
-# ── Small Markdown reader for editions ──
+# �� Small Markdown reader for editions ��
 def inline(t):
     t = esc(t).replace("&#x27;", "&rsquo;").replace("'", "&rsquo;")
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -196,7 +196,7 @@ def markdown(text, chart_counter):
     return "\n".join(out), toc
 
 
-# ── Charts drawn as SVG at build time ──
+# �� Charts drawn as SVG at build time ��
 def num(v):
     return float(str(v).replace(",", "").strip())
 
@@ -211,7 +211,7 @@ def fmt(v, unit=""):
         s = f"{v:.2f}".rstrip("0").rstrip(".")
     if unit in ("%",):
         return s + "%"
-    if unit in ("₦", "$"):
+    if unit in ("?", "$"):
         return unit + s
     return s
 
@@ -318,7 +318,7 @@ def chart(block, idx):
             f'<g class="ch-marks">{"".join(marks)}</g>{xl}</svg>{table}{note}{src}</figure>')
 
 
-# ── Editions ──
+# �� Editions ��
 def read_edition(path, kind):
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"---\s*\n(.*?)\n---\s*\n", raw, re.S)
@@ -544,7 +544,7 @@ def edition_page(e, eds):
     return meta, body
 
 
-# ── Shared fragments ──
+# �� Shared fragments ��
 def lectures():
     play = '<span class="lecture__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>'
     cards = "".join(
@@ -594,7 +594,7 @@ def tally(title, done, modes, caption):
 
 
 
-# ── Indicators: the live numbers behind the homepage dashboard ──
+# �� Indicators: the live numbers behind the homepage dashboard ��
 def load_indicators():
     p = CONTENT / "indicators.json"
     if not p.exists():
@@ -731,7 +731,7 @@ def hero_shapes():
     return f'<div class="shapes" aria-hidden="true">{"".join(out)}</div>'
 
 
-# ── Header, footer and page shell ──
+# �� Header, footer and page shell ��
 def header(meta):
     active, sub = meta.get("nav"), meta.get("sub")
 
@@ -906,16 +906,62 @@ def render(meta, body, name):
             + "</body>\n</html>\n")
 
 
+def clean_url(name):
+    """Return the canonical directory URL for a generated HTML page."""
+    return "/" if name == "index.html" else f"/{name[:-5]}/"
+
+
+def publish_clean_urls(built):
+    """Publish directory URLs and retain extension-based URLs as redirects."""
+    pages = {name: meta for name, meta in built}
+    url_map = {name: clean_url(name) for name in pages}
+    url_pattern = re.compile(r"(?P<name>[A-Za-z0-9_-]+\.html)(?P<tail>[?#][^\"'<>\\s]*)?")
+
+    for name, meta in built:
+        source = DIST / name
+        html_text = source.read_text(encoding="utf-8")
+
+        def replace_page_url(match):
+            target = url_map.get(match.group("name"))
+            if not target:
+                return match.group(0)
+            if match.start() and html_text[match.start() - 1] == "/":
+                target = target.lstrip("/")
+            return target + (match.group("tail") or "")
+
+        html_text = url_pattern.sub(replace_page_url, html_text)
+        html_text = html_text.replace('href="asset/', 'href="/asset/').replace('src="asset/', 'src="/asset/')
+
+        # Serve each page at /name/ while leaving /name.html available to old links.
+        route = DIST if name == "index.html" else DIST / name[:-5]
+        route.mkdir(parents=True, exist_ok=True)
+        (route / "index.html").write_text(html_text, encoding="utf-8")
+
+        if name != "index.html":
+            target = meta.get("redirect")
+            target_url = url_map.get(target, url_map[name])
+            redirect = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}{target_url}">
+<meta http-equiv="refresh" content="0; url={target_url}">
+<title>Page moved</title></head><body>
+<p>This page has moved. <a href="{target_url}">Continue to the updated page</a>.</p>
+<script>location.replace({json.dumps(target_url)} + location.search + location.hash)</script>
+</body></html>'''
+            source.write_text(redirect, encoding="utf-8")
+
+
 def feed(eds):
     items = []
     for e in eds:
         if e["status"] != "published":
             continue
         pub = datetime(e["d"].year, e["d"].month, e["d"].day, 9, tzinfo=timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-        items.append(f"<item><title>{esc(e['pub']['name'] + ': ' + e['title'])}</title><link>{SITE}/{e['file']}</link>"
-                     f"<guid>{SITE}/{e['file']}</guid><pubDate>{pub}</pubDate><description>{esc(e['dek'])}</description></item>")
+        item_url = f"{SITE}{clean_url(e['file'])}"
+        items.append(f"<item><title>{esc(e['pub']['name'] + ': ' + e['title'])}</title><link>{item_url}</link>"
+                     f"<guid>{item_url}</guid><pubDate>{pub}</pubDate><description>{esc(e['dek'])}</description></item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>AB Consulting Research &amp; Insight</title>'
-            f"<link>{SITE}/insights.html</link><description>Clear Signal and Beyond the Model from AB Consulting</description><language>en-ng</language>"
+            f"<link>{SITE}{clean_url('insights.html')}</link><description>Clear Signal and Beyond the Model from AB Consulting</description><language>en-ng</language>"
             + "".join(items) + "</channel></rss>\n")
 
 
@@ -957,12 +1003,13 @@ def build():
         meta, body = edition_page(e, eds)
         (DIST / e["file"]).write_text(render(meta, body, e["file"]), encoding="utf-8")
         built.append((e["file"], meta))
+    publish_clean_urls(built)
     (DIST / "feed.xml").write_text(feed(eds), encoding="utf-8")
     urls = []
     for name, meta in built:
         if meta.get("noindex") or meta.get("redirect"):
             continue
-        loc = f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
+        loc = f"{SITE}{clean_url(name)}"
         urls.append(f"  <url><loc>{loc}</loc><priority>{'1.0' if name == 'index.html' else meta.get('priority', '0.7')}</priority></url>")
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
     drafts = sum(1 for e in eds if e["status"] != "published")
@@ -971,3 +1018,4 @@ def build():
 
 if __name__ == "__main__":
     build()
+
