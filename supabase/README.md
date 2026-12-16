@@ -39,5 +39,7 @@ The first editor is in `cms/`. It supports signing in, creating and editing page
 4. Import the existing research editions and indicator data without changing the current live site.
 5. Add preview and publish actions, then switch the public site to read published records.
 
+To generate an idempotent import of the current four research editions and eight indicators, run `python supabase/export_existing_content.py`. It writes `supabase/seed_existing_content.sql`. Review and run that SQL in the Supabase SQL Editor; existing CMS records are left unchanged.
+
 The live-site switch should happen only after the preview shows matching page content, publication pages, indicators and redirects.
 
