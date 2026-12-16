@@ -131,6 +131,7 @@ create policy "CMS admins manage indicators" on public.cms_indicators
 
 grant select on public.cms_pages, public.cms_publications, public.cms_indicators to anon, authenticated;
 grant insert, update, delete on public.cms_pages, public.cms_publications, public.cms_indicators to authenticated;
+grant select on public.cms_admins to authenticated;
 
 -- Public read, CMS-admin-only uploads/edits. Create the bucket idempotently.
 insert into storage.buckets (id, name, public)
