@@ -24,7 +24,7 @@ DIST = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else ROOT / "dist"
 SITE = "https://abconsulting.ng"
 BOOKING = "book.html"
 FORMSPREE = "https://formspree.io/f/xrppqrej"
-VERSION = "20261217f"
+VERSION = "20261217g"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -696,7 +696,7 @@ def cs_chip(eds):
                 f'<div class="cschip__links"><a class="btn btn--ember btn--sm" href="clear-signal.html#subscribe">Subscribe free {ARROW_R}</a></div>')
     return ('<div class="cschip" data-cschip data-cms-latest-clear>'
             '<div class="cschip__panel glass" id="cschip-panel" hidden>' + body + '</div>'
-            '<button class="cschip__btn glass" type="button" aria-expanded="false" aria-controls="cschip-panel">'
+            '<button class="cschip__btn glass" type="button" aria-label="Open Clear Signal weekly brief" aria-expanded="false" aria-controls="cschip-panel">'
             '<b>New</b><span>Clear Signal lands every Friday</span><i class="cschip__plus" aria-hidden="true"></i></button>'
             '</div>')
 
