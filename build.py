@@ -901,6 +901,12 @@ def head(meta, path):
     desc = esc(meta["description"])
     url = f"{SITE}/" if path == "index.html" else f"{SITE}/{path}"
     img = f"{SITE}/asset/img/{meta.get('og_image', 'strategy-session-boardroom.jpg')}"
+    img_alt = esc(meta.get("og_image_alt", full_title))
+    img_type = "image/png" if img.lower().endswith(".png") else "image/jpeg"
+    img_dimensions = ""
+    if meta.get("og_image_width") and meta.get("og_image_height"):
+        img_dimensions = (f'\n<meta property="og:image:width" content="{meta.get("og_image_width")}">'
+                          f'\n<meta property="og:image:height" content="{meta.get("og_image_height")}">')
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     if path == "404.html":
         robots += '\n<base href="/">'
@@ -924,11 +930,14 @@ def head(meta, path):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
+<meta property="og:image:type" content="{img_type}">
+<meta property="og:image:alt" content="{img_alt}">{img_dimensions}
 <meta property="og:locale" content="en_NG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{img}">
+<meta name="twitter:image:alt" content="{img_alt}">
 <link rel="alternate" type="application/rss+xml" title="AB Consulting Research &amp; Insight" href="{SITE}/feed.xml">
 <link rel="icon" type="image/png" href="asset/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="asset/brand/apple-touch-icon.png">
