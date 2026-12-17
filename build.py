@@ -24,7 +24,7 @@ DIST = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else ROOT / "dist"
 SITE = "https://abconsulting.ng"
 BOOKING = "book.html"
 FORMSPREE = "https://formspree.io/f/xrppqrej"
-VERSION = "20261216c"
+VERSION = "20261216f"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -416,13 +416,13 @@ def home_insights(eds):
     btm = [e for e in eds if e["kind"] == "beyond-the-model"]
     cs = [e for e in eds if e["kind"] == "clear-signal"]
     if not eds:
-        return ('<div class="empty"><strong>The first editions are on their way.</strong>'
+        return ('<div class="empty" data-cms-home-insights><strong>The first editions are on their way.</strong>'
                 '<p>Clear Signal publishes every Friday. Subscribe and the first brief lands in your inbox the day it goes out.</p>'
                 '<a class="btn btn--red" href="clear-signal.html#subscribe">Subscribe to Clear Signal</a></div>')
     feature = edition_card(btm[0] if btm else cs[0], "lg")
     rest = [e for e in cs if not (not btm and e is cs[0])][:3]
     side = "".join(edition_card(e) for e in rest)
-    return f'<div class="insight-grid">{feature}<div class="insight-side">{side}</div></div>'
+    return f'<div class="insight-grid" data-cms-home-insights>{feature}<div class="insight-side">{side}</div></div>'
 
 
 def signal_bar(eds):
@@ -444,7 +444,7 @@ def signal_bar(eds):
 def archive(eds, kind):
     rows = [e for e in eds if e["kind"] == kind]
     if not rows:
-        return ('<div class="empty"><strong>No editions yet.</strong><p>The first edition publishes soon. '
+        return (f'<div class="empty" data-cms-archive="{kind}"><strong>No editions yet.</strong><p>The first edition publishes soon. '
                 'Subscribe to Clear Signal and you will hear the day it does.</p></div>')
     out = []
     for e in rows:
@@ -452,7 +452,7 @@ def archive(eds, kind):
         out.append(f'<li><a href="{e["file"]}"><span class="arch__no">{("No. " + esc(e["issue"])) if e.get("issue") else ""}</span>'
                    f'<time datetime="{e["date"]}">{nice_date(e["d"])}</time><span class="arch__main"><strong>{esc(e["title"])}{draft_badge(e)}</strong>'
                    f'<span>{esc(e["dek"])}</span><ul class="tags">{tags}</ul></span><span class="arch__go">{ARROW_R}</span></a></li>')
-    return f'<ol class="archive">{"".join(out)}</ol>'
+    return f'<ol class="archive" data-cms-archive="{kind}">{"".join(out)}</ol>'
 
 
 def insights_all(eds):
@@ -467,7 +467,7 @@ def insights_all(eds):
             '<button type="button" aria-pressed="false" data-filter="beyond-the-model">Beyond the Model</button>'
             '<button type="button" aria-pressed="false" data-filter="clear-signal">Clear Signal</button></div>')
     cards = "".join(edition_card(e, "lg" if e["kind"] == "beyond-the-model" else "sm") for e in eds)
-    return f'{filt}<div class="insight-list" data-insight-list>{cards}</div>'
+    return f'{filt}<div class="insight-list" data-insight-list data-cms-insights-list>{cards}</div>'
 
 
 def subscribe_box(source):
@@ -632,7 +632,7 @@ def signal_bar(inds):
     items = "".join(
         f'<li class="t-{tone(i)}"><span>{esc(i["label"])}</span><b>{esc(i["value"])}</b>{arrow(i["dir"])}<em>{esc(i["as_of"])}</em></li>'
         for i in inds)
-    return (f'<section class="signal" aria-label="Latest economic indicators"><a class="signal__tag" href="clear-signal.html">'
+    return (f'<section class="signal" data-cms-ticker aria-label="Latest economic indicators"><a class="signal__tag" href="clear-signal.html">'
             f'<i aria-hidden="true"></i>Live signal</a><div class="signal__track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
 
 
@@ -644,13 +644,13 @@ def signal_board(inds):
         big = " tile--big" if k == 0 else ""
         note = f'<span class="tile__note">{esc(i["note"])}</span>' if i.get("note") else ""
         cells.append(
-            f'<article class="tile glass glass-hover t-{tone(i)}{big}" data-tilt>'
+            f'<article class="tile glass glass-hover t-{tone(i)}{big}" data-tilt data-indicator-key="{esc(i["key"])}">'
             f'<header><span class="tile__label">{esc(i["label"])}</span><span class="tile__src">{esc(i.get("source", ""))}</span></header>'
             f'<p class="tile__value"><span data-scramble>{esc(i["value"])}</span>{arrow(i["dir"])}</p>'
             f'<span class="tile__asof">{esc(i["as_of"])}</span>{note}'
             f'{sparkline(i["series"], 320 if big else 220, 90 if big else 52)}'
             f'<footer><span>{esc(i["labels"][0])}</span><span>{esc(i["labels"][-1])}</span></footer></article>')
-    return f'<div class="board">{"".join(cells)}</div>'
+    return f'<div class="board" data-cms-indicators>{"".join(cells)}</div>'
 
 
 def hero_widgets(eds, inds):
@@ -658,18 +658,18 @@ def hero_widgets(eds, inds):
     out = []
     infl = by.get("inflation")
     if infl:
-        out.append(f'<div class="hw hw--a glass" data-depth="18"><div class="hw__top"><span class="hw__label"><i class="dot dot--live"></i>{esc(infl["label"])}</span>'
+        out.append(f'<div class="hw hw--a glass" data-depth="18" data-indicator-key="inflation"><div class="hw__top"><span class="hw__label"><i class="dot dot--live"></i>{esc(infl["label"])}</span>'
                    f'<span class="chip chip--{tone(infl)}">{arrow(infl["dir"])}{esc(infl["as_of"])}</span></div>'
                    f'<p class="hw__value" data-scramble>{esc(infl["value"])}</p>{sparkline(infl["series"], 300, 80, "spark spark--hero")}'
                    f'<div class="hw__axis"><span>{esc(infl["labels"][0])}</span><span>{esc(infl["labels"][-1])}</span></div></div>')
     fx = by.get("naira")
     if fx:
-        out.append(f'<div class="hw hw--b glass" data-depth="30"><span class="hw__label">{esc(fx["label"])}</span>'
+        out.append(f'<div class="hw hw--b glass" data-depth="30" data-indicator-key="naira"><span class="hw__label">{esc(fx["label"])}</span>'
                    f'<p class="hw__value hw__value--sm" data-scramble>{esc(fx["value"])}</p>{sparkline(fx["series"], 180, 44, "spark spark--alt", False)}'
                    f'<span class="hw__meta">{esc(fx["as_of"])}</span></div>')
     mpr = by.get("mpr")
     if mpr:
-        out.append(f'<div class="hw hw--c glass" data-depth="10"><span class="hw__label">{esc(mpr["label"])}</span><p class="hw__value hw__value--sm">{esc(mpr["value"])}</p>'
+        out.append(f'<div class="hw hw--c glass" data-depth="10" data-indicator-key="mpr"><span class="hw__label">{esc(mpr["label"])}</span><p class="hw__value hw__value--sm">{esc(mpr["value"])}</p>'
                    f'<span class="hw__meta">{esc(mpr["as_of"])}</span></div>')
     latest = next((e for e in eds if e["kind"] == "clear-signal"), None)
     if latest:
@@ -693,7 +693,7 @@ def cs_chip(eds):
                 '<strong class="cschip__title">The week&rsquo;s economy in five minutes, every Friday</strong>'
                 '<p class="cschip__dek">A written brief from Dr Lilian Onose Okpeku and the Research &amp; Insight team.</p>'
                 f'<div class="cschip__links"><a class="btn btn--ember btn--sm" href="clear-signal.html#subscribe">Subscribe free {ARROW_R}</a></div>')
-    return ('<div class="cschip" data-cschip>'
+    return ('<div class="cschip" data-cschip data-cms-latest-clear>'
             '<div class="cschip__panel glass" id="cschip-panel" hidden>' + body + '</div>'
             '<button class="cschip__btn glass" type="button" aria-expanded="false" aria-controls="cschip-panel">'
             '<b>New</b><span>Clear Signal lands every Friday</span><i class="cschip__plus" aria-hidden="true"></i></button>'
@@ -889,7 +889,9 @@ def head(meta, path):
 <link rel="icon" type="image/png" href="asset/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="asset/brand/apple-touch-icon.png">
 <link rel="preload" href="asset/fonts/CottorwayPro-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="asset/fonts/TBJCineaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="asset/css/site.css?v={VERSION}">
 {jsonld}
 </head>'''
@@ -903,7 +905,54 @@ def render(meta, body, name):
             + '\n<main id="main">\n' + body + "\n</main>\n" + footer()
             + f'\n<script src="asset/js/site.js?v={VERSION}" defer></script>\n'
             + "".join(f'<script src="{x}?v={VERSION}" defer></script>\n' for x in scripts)
+            + '<script src="/cms/config.js"></script>\n'
+            + f'<script src="/asset/js/cms-content.js?v={VERSION}" defer></script>\n'
             + "</body>\n</html>\n")
+
+
+def clean_url(name):
+    """Return the canonical directory URL for a generated HTML page."""
+    return "/" if name == "index.html" else f"/{name[:-5]}/"
+
+
+def publish_clean_urls(built):
+    """Publish directory URLs and retain extension-based URLs as redirects."""
+    pages = {name: meta for name, meta in built}
+    url_map = {name: clean_url(name) for name in pages}
+    url_pattern = re.compile(r"(?P<name>[A-Za-z0-9_-]+\.html)(?P<tail>[?#][^\"'<>\\s]*)?")
+
+    for name, meta in built:
+        source = DIST / name
+        html_text = source.read_text(encoding="utf-8")
+
+        def replace_page_url(match):
+            target = url_map.get(match.group("name"))
+            if not target:
+                return match.group(0)
+            if match.start() and html_text[match.start() - 1] == "/":
+                target = target.lstrip("/")
+            return target + (match.group("tail") or "")
+
+        html_text = url_pattern.sub(replace_page_url, html_text)
+        html_text = html_text.replace('href="asset/', 'href="/asset/').replace('src="asset/', 'src="/asset/')
+
+        # Serve each page at /name/ while leaving /name.html available to old links.
+        route = DIST if name == "index.html" else DIST / name[:-5]
+        route.mkdir(parents=True, exist_ok=True)
+        (route / "index.html").write_text(html_text, encoding="utf-8")
+
+        if name != "index.html":
+            target = meta.get("redirect")
+            target_url = url_map.get(target, url_map[name])
+            redirect = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}{target_url}">
+<meta http-equiv="refresh" content="0; url={target_url}">
+<title>Page moved</title></head><body>
+<p>This page has moved. <a href="{target_url}">Continue to the updated page</a>.</p>
+<script>location.replace({json.dumps(target_url)} + location.search + location.hash)</script>
+</body></html>'''
+            source.write_text(redirect, encoding="utf-8")
 
 
 def feed(eds):
@@ -912,10 +961,11 @@ def feed(eds):
         if e["status"] != "published":
             continue
         pub = datetime(e["d"].year, e["d"].month, e["d"].day, 9, tzinfo=timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-        items.append(f"<item><title>{esc(e['pub']['name'] + ': ' + e['title'])}</title><link>{SITE}/{e['file']}</link>"
-                     f"<guid>{SITE}/{e['file']}</guid><pubDate>{pub}</pubDate><description>{esc(e['dek'])}</description></item>")
+        item_url = f"{SITE}{clean_url(e['file'])}"
+        items.append(f"<item><title>{esc(e['pub']['name'] + ': ' + e['title'])}</title><link>{item_url}</link>"
+                     f"<guid>{item_url}</guid><pubDate>{pub}</pubDate><description>{esc(e['dek'])}</description></item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>AB Consulting Research &amp; Insight</title>'
-            f"<link>{SITE}/insights.html</link><description>Clear Signal and Beyond the Model from AB Consulting</description><language>en-ng</language>"
+            f"<link>{SITE}{clean_url('insights.html')}</link><description>Clear Signal and Beyond the Model from AB Consulting</description><language>en-ng</language>"
             + "".join(items) + "</channel></rss>\n")
 
 
@@ -925,6 +975,7 @@ def build():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SRC / "static", DIST)
+    shutil.copytree(ROOT / "cms", DIST / "cms")
     eds = load_editions()
     inds = load_indicators()
     blocks = {
@@ -957,12 +1008,13 @@ def build():
         meta, body = edition_page(e, eds)
         (DIST / e["file"]).write_text(render(meta, body, e["file"]), encoding="utf-8")
         built.append((e["file"], meta))
+    publish_clean_urls(built)
     (DIST / "feed.xml").write_text(feed(eds), encoding="utf-8")
     urls = []
     for name, meta in built:
         if meta.get("noindex") or meta.get("redirect"):
             continue
-        loc = f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
+        loc = f"{SITE}{clean_url(name)}"
         urls.append(f"  <url><loc>{loc}</loc><priority>{'1.0' if name == 'index.html' else meta.get('priority', '0.7')}</priority></url>")
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
     drafts = sum(1 for e in eds if e["status"] != "published")

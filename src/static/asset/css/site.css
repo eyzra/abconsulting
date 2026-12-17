@@ -1,7 +1,7 @@
 /* AB Consulting | abconsulting.ng
    Base component layer. The brand layer at the end of this file sets the identity:
    Onyx, Ember Orange and Deep Oxblood, with Fresh Lime, Vivid Violet and Soft Peach as accents.
-   Cottorway Pro for display, Cinea Sans for reading, liquid glass for surfaces. */
+   Cottorway Pro for display, Manrope for reading, liquid glass for surfaces. */
 
 
 :root{
@@ -25,8 +25,8 @@
   --on-dark:#D9D2CF;
   --on-dark-soft:#A39C99;
 
-  --sans:"Cinea Sans",ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --serif:"Cottorway Pro","Cinea Sans",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+  --sans:"Manrope",ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Cottorway Pro","Manrope",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
   --track:-0.01em;
 
   --t-xs:.8125rem;
@@ -1328,7 +1328,7 @@ html.js .wipe.is-leaving,html.js.is-arriving .wipe{visibility:visible}
    AB CONSULTING BRAND LAYER · December 2026 identity
    Primary: Ember Orange #E04217, Deep Oxblood #470912, Onyx #201C1B, Pure White #FBFBFB
    Secondary: Fresh Lime #C4E83D, Midnight Navy #060A27, Soft Peach #F4BBA8, Vivid Violet #783DD2
-   Display: Cottorway Pro. Text: TBJ Cinea Sans. Surfaces: liquid glass.
+   Display: Cottorway Pro. Text: Manrope. Surfaces: liquid glass.
    ═════════════════════════════════════════════════════════════════════ */
 @font-face{font-family:"Cottorway Pro";font-weight:300;font-style:normal;font-display:swap;src:url(../fonts/CottorwayPro-Light.woff2) format("woff2")}
 @font-face{font-family:"Cottorway Pro";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/CottorwayPro-Regular.woff2) format("woff2")}
