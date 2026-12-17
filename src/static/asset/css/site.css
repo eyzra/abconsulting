@@ -2225,3 +2225,20 @@ html,body{max-width:100%;overflow-x:clip}
   .hero3__actions{right:16px;bottom:128px;width:min(218px,calc(100% - 32px))}
 }
 
+
+
+/* Keep the compact menu and narrow-phone hero inside the viewport. */
+.sheet{overflow-x:hidden}
+.sheet__inner,.sheet__nav,.sheet__groups,.sheet__group,.sheet__foot{min-width:0}
+@media(max-width:700px){
+  .sheet__inner{width:100%;max-width:100%;box-sizing:border-box;margin-inline:auto}
+  .sheet__foot{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hero3--editorial .hero3__eyebrow{max-width:100%;font-size:.68rem;letter-spacing:.12em}
+  .hero3--editorial .hero3__title{max-width:12ch;min-height:2em}
+  .hero3__actions{bottom:176px}
+}
+@media(max-width:360px){
+  .hero3--editorial .hero3__title{font-size:clamp(2.2rem,11vw,3.35rem);max-width:12ch;min-height:2em}
+  .hero3__actions{bottom:176px}
+}
+
