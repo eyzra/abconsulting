@@ -809,3 +809,46 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 
+/* Editorial hero statements: auto-advance, with accessible manual controls. */
+(function () {
+  var root = document.querySelector('[data-hero-carousel]');
+  if (!root) return;
+  var title = root.querySelector('[data-hero-title]');
+  var lead = root.querySelector('[data-hero-lead]');
+  var count = root.querySelector('[data-hero-count]');
+  var prev = root.querySelector('[data-hero-prev]');
+  var next = root.querySelector('[data-hero-next]');
+  if (!title || !lead || !prev || !next) return;
+  var slides = [
+    { title: 'It all starts with the mind.', lead: 'We help people and organisations see clearly, grow consistently, and turn potential into lasting performance.' },
+    { title: 'Build people. Build performance.', lead: 'We strengthen the leaders and teams who turn organisational potential into measurable progress.' },
+    { title: 'Make clarity your advantage.', lead: 'Research, coaching and development that help you see the way forward and act with confidence.' }
+  ];
+  var index = 0, timer = 0, reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stop() { if (timer) window.clearInterval(timer); timer = 0; }
+  function show(step) {
+    index = (index + step + slides.length) % slides.length;
+    title.classList.remove('is-changing');
+    lead.classList.remove('is-changing');
+    void title.offsetWidth;
+    title.textContent = slides[index].title;
+    lead.textContent = slides[index].lead;
+    if (count) count.textContent = String(index + 1).padStart(2, '0');
+    title.classList.add('is-changing');
+    lead.classList.add('is-changing');
+  }
+  function start() {
+    stop();
+    if (reduced || document.hidden) return;
+    timer = window.setInterval(function () { show(1); }, 7200);
+  }
+  prev.addEventListener('click', function () { show(-1); start(); });
+  next.addEventListener('click', function () { show(1); start(); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', function (event) { if (!root.contains(event.relatedTarget)) start(); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  start();
+})();
+
