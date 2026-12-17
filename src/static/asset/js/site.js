@@ -841,9 +841,9 @@
   var next = root.querySelector('[data-hero-next]');
   if (!title || !lead || !prev || !next) return;
   var slides = [
-    { title: 'It all starts with the mind.', lead: 'We help people and organisations see clearly, grow steadily and perform at their best.' },
-    { title: 'Build people. Grow performance.', lead: 'We help leaders and teams turn potential into measurable progress.' },
-    { title: 'Make clarity count.', lead: 'Research and development for clearer decisions and stronger performance.' }
+    { title: 'Performance starts with people.', lead: 'We combine research, leadership development and advisory to help people and organisations make better decisions and deliver lasting results.' },
+    { title: 'Research for decisions that matter.', lead: 'Economic insight, policy analysis and market evidence to help leaders see clearly and act with confidence.' },
+    { title: 'Develop people. Strengthen performance.', lead: 'Leadership development and practical advisory help teams turn potential into consistent, measurable progress.' }
   ];
   var index = 0, timer = 0, reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function stop() { if (timer) window.clearInterval(timer); timer = 0; }
