@@ -43,7 +43,7 @@ PUBS = {
                          "desc": "Our flagship report, founded by Dr Lilian Onose Okpeku, on how people and markets behave behind the numbers."},
 }
 
-# �� Navigation ��
+# ?? Navigation ??
 NAV = [
     {"key": "research", "label": "Research &amp; Insight", "type": "mega", "cols": [
         {"head": "Research &amp; Insight", "href": "research.html", "items": [
@@ -81,6 +81,7 @@ NAV = [
     ]},
     {"key": "about", "label": "About", "type": "sub", "items": [
         ("about", "About AB Consulting", "Purpose, values and how we work", "about.html"),
+        ("careers", "Careers", "Build work that moves people forward", "careers.html"),
         ("approach", "Our approach: the 3 Cs", "Clarity, Connection, Commitment", "about.html#approach"),
         ("why", "Why AB Consulting", "Six reasons to work with us", "about.html#why"),
         ("team", "Our team", "The people behind the work", "about.html#team"),
@@ -138,7 +139,7 @@ def nice_date(d):
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 
-# �� Small Markdown reader for editions ��
+# ?? Small Markdown reader for editions ??
 def inline(t):
     t = esc(t).replace("&#x27;", "&rsquo;").replace("'", "&rsquo;")
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -196,7 +197,7 @@ def markdown(text, chart_counter):
     return "\n".join(out), toc
 
 
-# �� Charts drawn as SVG at build time ��
+# ?? Charts drawn as SVG at build time ??
 def num(v):
     return float(str(v).replace(",", "").strip())
 
@@ -318,7 +319,7 @@ def chart(block, idx):
             f'<g class="ch-marks">{"".join(marks)}</g>{xl}</svg>{table}{note}{src}</figure>')
 
 
-# �� Editions ��
+# ?? Editions ??
 def read_edition(path, kind):
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"---\s*\n(.*?)\n---\s*\n", raw, re.S)
@@ -544,7 +545,7 @@ def edition_page(e, eds):
     return meta, body
 
 
-# �� Shared fragments ��
+# ?? Shared fragments ??
 def lectures():
     play = '<span class="lecture__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>'
     cards = "".join(
@@ -594,7 +595,7 @@ def tally(title, done, modes, caption):
 
 
 
-# �� Indicators: the live numbers behind the homepage dashboard ��
+# ?? Indicators: the live numbers behind the homepage dashboard ??
 def load_indicators():
     p = CONTENT / "indicators.json"
     if not p.exists():
@@ -731,7 +732,7 @@ def hero_shapes():
     return f'<div class="shapes" aria-hidden="true">{"".join(out)}</div>'
 
 
-# �� Header, footer and page shell ��
+# ?? Header, footer and page shell ??
 def header(meta):
     active, sub = meta.get("nav"), meta.get("sub")
 
@@ -764,7 +765,14 @@ def header(meta):
 <div class="sheet" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
   <div class="sheet__bg" aria-hidden="true"><i></i><i></i></div>
   <div class="sheet__inner container">
-    <nav class="sheet__nav" aria-label="Main">{"".join(groups)}</nav>
+    <nav class="sheet__nav" aria-label="Main">
+      <div class="sheet__groups">{"".join(groups)}</div>
+      <aside class="sheet__feature" aria-label="Featured">
+        <span class="label">Keep exploring</span>
+        <a class="sheet__feature-card" href="clear-signal.html"><small>Clear Signal</small><strong>The Nigerian economy, read with clarity.</strong><span>Read the latest brief {ARROW_R}</span></a>
+        <a class="sheet__feature-card" href="careers.html"><small>Careers at AB Consulting</small><strong>Bring your ideas to work that matters.</strong><span>Explore opportunities {ARROW_R}</span></a>
+      </aside>
+    </nav>
     <div class="sheet__foot">
       <a class="sheet__card glass" href="clear-signal.html#subscribe"><span class="label">Clear Signal</span><strong>The week&rsquo;s economy in five minutes, every Friday</strong><em>Subscribe free {ARROW_R}</em></a>
       <div class="sheet__contact"><span class="label">Talk to us</span><a href="mailto:a.barnabas@abconsulting.ng">a.barnabas@abconsulting.ng</a><a href="tel:+2349069888620">+234 906 988 8620</a><a href="contact.html">Contact page</a></div>
@@ -1023,4 +1031,5 @@ def build():
 
 if __name__ == "__main__":
     build()
+
 
