@@ -2235,10 +2235,10 @@ html,body{max-width:100%;overflow-x:clip}
   .sheet__foot{grid-template-columns:minmax(0,1fr);gap:18px}
   .hero3--editorial .hero3__eyebrow{max-width:100%;font-size:.68rem;letter-spacing:.12em}
   .hero3--editorial .hero3__title{max-width:12ch;min-height:2em}
-  .hero3__actions{bottom:176px}
+  .hero3__actions{bottom:250px}
 }
 @media(max-width:360px){
   .hero3--editorial .hero3__title{font-size:clamp(2.2rem,11vw,3.35rem);max-width:12ch;min-height:2em}
-  .hero3__actions{bottom:176px}
+  .hero3__actions{bottom:250px}
 }
 
