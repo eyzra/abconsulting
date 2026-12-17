@@ -2262,3 +2262,36 @@ html,body{max-width:100%;overflow-x:clip}
   .cschip.is-open{width:min(320px,calc(100vw - 32px));max-width:min(320px,calc(100vw - 32px))}
   .hero3__pin:has(.cschip.is-open) .hero3__actions{opacity:0;pointer-events:none}
 }
+
+ 
+/* Quick-scan market figures stay visible without waiting for the live ticker. */
+.signal-snapshot{padding:18px 0 22px;background:#100e0d;color:#fff;border-bottom:1px solid rgba(255,255,255,.09)}
+.signal-snapshot__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.signal-snapshot__head .label{margin:0;color:rgba(255,255,255,.58);font-size:.66rem;letter-spacing:.14em}
+.signal-snapshot__head>a{color:rgba(255,255,255,.72);font-size:.75rem;font-weight:700;text-decoration:none}
+.signal-snapshot__head>a:hover{color:#fff}
+.signal-snapshot__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.signal-snapshot__item{display:grid;align-content:center;gap:5px;min-width:0;padding:12px 18px 12px 0}
+.signal-snapshot__item+.signal-snapshot__item{padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+.signal-snapshot__item>span{overflow:hidden;color:rgba(255,255,255,.64);font-size:.72rem;text-overflow:ellipsis;white-space:nowrap}
+.signal-snapshot__item>strong{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.65rem);font-weight:600;line-height:1}
+.signal-snapshot__item>small{color:rgba(255,255,255,.45);font-size:.64rem}
+.cschip__mobile-label{display:none}
+@media(max-width:700px){
+  .signal-snapshot{padding:14px 0 18px}
+  .signal-snapshot__head{margin-bottom:9px}
+  .signal-snapshot__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .signal-snapshot__item{padding:11px 10px 11px 0}
+  .signal-snapshot__item+.signal-snapshot__item{padding-left:10px}
+  .signal-snapshot__item:nth-child(3){padding-left:0;border-left:0}
+  .signal-snapshot__item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+  .signal-snapshot__item>strong{font-size:1.25rem}
+  .cschip__btn .cschip__mobile-label{display:inline;color:rgba(255,255,255,.9);font-size:.62rem;font-weight:750;letter-spacing:.01em}
+  .hero3--editorial .hero3__actions{width:min(260px,calc(100% - 134px))}
+  .cschip{width:94px;max-width:94px}
+  .cschip__btn{width:94px;gap:4px;padding:5px}
+  .cschip__btn b{font-size:.52rem;padding:4px 4px}
+}
+@media(max-width:360px){
+  .hero3--editorial .hero3__actions{width:calc(100% - 134px)}
+}

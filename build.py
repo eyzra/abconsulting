@@ -24,7 +24,7 @@ DIST = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else ROOT / "dist"
 SITE = "https://abconsulting.ng"
 BOOKING = "book.html"
 FORMSPREE = "https://formspree.io/f/xrppqrej"
-VERSION = "20261217g"
+VERSION = "20261217h"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -637,6 +637,21 @@ def signal_bar(inds):
             f'<i aria-hidden="true"></i>Live signal</a><div class="signal__track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
 
 
+def signal_snapshot(inds):
+    by_key = {i["key"]: i for i in inds}
+    featured = [by_key[key] for key in ("inflation", "naira", "mpr", "reserves") if key in by_key]
+    if not featured:
+        return ""
+    items = "".join(
+        f'<article class="signal-snapshot__item"><span>{esc(i["label"])}</span>'
+        f'<strong>{esc(i["value"])}</strong><small>As of {esc(i["as_of"])}</small></article>'
+        for i in featured)
+    return (f'<section class="signal-snapshot" aria-label="Key market numbers at a glance">'
+            f'<div class="container"><div class="signal-snapshot__head"><span class="label">Market at a glance</span>'
+            f'<a href="#signal-board">View all indicators <span aria-hidden="true">&rarr;</span></a></div>'
+            f'<div class="signal-snapshot__grid">{items}</div></div></section>')
+
+
 def signal_board(inds):
     if not inds:
         return ""
@@ -697,7 +712,7 @@ def cs_chip(eds):
     return ('<div class="cschip" data-cschip data-cms-latest-clear>'
             '<div class="cschip__panel glass" id="cschip-panel" hidden>' + body + '</div>'
             '<button class="cschip__btn glass" type="button" aria-label="Open Clear Signal weekly brief" aria-expanded="false" aria-controls="cschip-panel">'
-            '<b>New</b><span>Clear Signal lands every Friday</span><i class="cschip__plus" aria-hidden="true"></i></button>'
+            '<b>New</b><span>Clear Signal lands every Friday</span><span class="cschip__mobile-label">Brief</span><i class="cschip__plus" aria-hidden="true"></i></button>'
             '</div>')
 
 
@@ -991,6 +1006,7 @@ def build():
         "{{COUNTERS}}": counters(), "{{THREE_CS}}": THREE_CS, "{{LECTURES}}": lectures(), "{{FORM}}": FORMSPREE,
         "{{FORM_CONTACT}}": FORMSPREE, "{{FORM_BOOK}}": FORMSPREE, "{{FORM_SCORECARD}}": FORMSPREE,
         "{{HOME_INSIGHTS}}": home_insights(eds), "{{CS_CHIP}}": cs_chip(eds), "{{SIGNAL_BAR}}": signal_bar(inds),
+        "{{SIGNAL_SNAPSHOT}}": signal_snapshot(inds),
         "{{SIGNAL_BOARD}}": signal_board(inds), "{{HERO_WIDGETS}}": hero_widgets(eds, inds),
         "{{ASK}}": ask_bar(), "{{SHAPES}}": hero_shapes(), "{{ICON}}": ICON, "{{LOGO}}": LOGO,
         "{{CS_ARCHIVE}}": archive(eds, "clear-signal"), "{{BTM_ARCHIVE}}": archive(eds, "beyond-the-model"),
