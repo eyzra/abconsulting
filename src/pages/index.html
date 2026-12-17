@@ -29,10 +29,15 @@
     <div class="hero2__noise" aria-hidden="true"></div>
     <div class="hero3__veil" aria-hidden="true"></div>
     <div class="container hero3__inner">
-      <div class="hero3__copy">
+      <div class="hero3__copy" data-hero-carousel>
         <span class="hero3__eyebrow">AB Consulting | Research, advisory &amp; development</span>
-        <h1 class="hero3__title">It all starts with the mind.</h1>
-        <p class="hero3__lead">We help people and organisations see clearly, grow consistently, and turn potential into lasting performance.</p>
+        <h1 class="hero3__title" data-hero-title aria-live="polite">It all starts with the mind.</h1>
+        <p class="hero3__lead" data-hero-lead>We help people and organisations see clearly, grow consistently, and turn potential into lasting performance.</p>
+        <div class="hero3__controls" role="group" aria-label="Hero statements">
+          <span class="hero3__count"><b data-hero-count>01</b><i>/</i>03</span>
+          <button class="hero3__control" type="button" data-hero-prev aria-label="Previous statement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+          <button class="hero3__control hero3__control--next" type="button" data-hero-next>Next statement <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
       </div>
     </div>
     <div class="hero3__actions">
