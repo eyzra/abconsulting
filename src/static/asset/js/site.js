@@ -820,9 +820,9 @@
   var next = root.querySelector('[data-hero-next]');
   if (!title || !lead || !prev || !next) return;
   var slides = [
-    { title: 'It all starts with the mind.', lead: 'We help people and organisations see clearly, grow consistently, and turn potential into lasting performance.' },
-    { title: 'Build people. Build performance.', lead: 'We strengthen the leaders and teams who turn organisational potential into measurable progress.' },
-    { title: 'Make clarity your advantage.', lead: 'Research, coaching and development that help you see the way forward and act with confidence.' }
+    { title: 'It all starts with the mind.', lead: 'We help people and organisations see clearly, grow steadily and perform at their best.' },
+    { title: 'Build people. Grow performance.', lead: 'We help leaders and teams turn potential into measurable progress.' },
+    { title: 'Make clarity count.', lead: 'Research and development for clearer decisions and stronger performance.' }
   ];
   var index = 0, timer = 0, reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function stop() { if (timer) window.clearInterval(timer); timer = 0; }
