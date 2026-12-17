@@ -24,7 +24,7 @@ DIST = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else ROOT / "dist"
 SITE = "https://abconsulting.ng"
 BOOKING = "book.html"
 FORMSPREE = "https://formspree.io/f/xrppqrej"
-VERSION = "20261216f"
+VERSION = "20261217a"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
