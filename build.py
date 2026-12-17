@@ -43,7 +43,7 @@ PUBS = {
                          "desc": "Our flagship report, founded by Dr Lilian Onose Okpeku, on how people and markets behave behind the numbers."},
 }
 
-# ── Navigation ──
+# �� Navigation ��
 NAV = [
     {"key": "research", "label": "Research &amp; Insight", "type": "mega", "cols": [
         {"head": "Research &amp; Insight", "href": "research.html", "items": [
@@ -138,7 +138,7 @@ def nice_date(d):
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 
-# ── Small Markdown reader for editions ──
+# �� Small Markdown reader for editions ��
 def inline(t):
     t = esc(t).replace("&#x27;", "&rsquo;").replace("'", "&rsquo;")
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -196,7 +196,7 @@ def markdown(text, chart_counter):
     return "\n".join(out), toc
 
 
-# ── Charts drawn as SVG at build time ──
+# �� Charts drawn as SVG at build time ��
 def num(v):
     return float(str(v).replace(",", "").strip())
 
@@ -211,7 +211,7 @@ def fmt(v, unit=""):
         s = f"{v:.2f}".rstrip("0").rstrip(".")
     if unit in ("%",):
         return s + "%"
-    if unit in ("₦", "$"):
+    if unit in ("?", "$"):
         return unit + s
     return s
 
@@ -318,7 +318,7 @@ def chart(block, idx):
             f'<g class="ch-marks">{"".join(marks)}</g>{xl}</svg>{table}{note}{src}</figure>')
 
 
-# ── Editions ──
+# �� Editions ��
 def read_edition(path, kind):
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"---\s*\n(.*?)\n---\s*\n", raw, re.S)
@@ -544,7 +544,7 @@ def edition_page(e, eds):
     return meta, body
 
 
-# ── Shared fragments ──
+# �� Shared fragments ��
 def lectures():
     play = '<span class="lecture__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>'
     cards = "".join(
@@ -594,7 +594,7 @@ def tally(title, done, modes, caption):
 
 
 
-# ── Indicators: the live numbers behind the homepage dashboard ──
+# �� Indicators: the live numbers behind the homepage dashboard ��
 def load_indicators():
     p = CONTENT / "indicators.json"
     if not p.exists():
@@ -731,7 +731,7 @@ def hero_shapes():
     return f'<div class="shapes" aria-hidden="true">{"".join(out)}</div>'
 
 
-# ── Header, footer and page shell ──
+# �� Header, footer and page shell ��
 def header(meta):
     active, sub = meta.get("nav"), meta.get("sub")
 
@@ -1023,3 +1023,4 @@ def build():
 
 if __name__ == "__main__":
     build()
+
