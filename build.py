@@ -900,9 +900,10 @@ def head(meta, path):
     full_title = title if meta.get("raw_title") else f"{title} | AB Consulting"
     desc = esc(meta["description"])
     url = f"{SITE}/" if path == "index.html" else f"{SITE}/{path}"
-    img = f"{SITE}/asset/img/{meta.get('og_image', 'strategy-session-boardroom.jpg')}"
+    img_path = meta.get("og_image_path", f"asset/img/{meta.get('og_image', 'strategy-session-boardroom.jpg')}")
+    img = f"{SITE}/{img_path.lstrip('/')}"
     img_alt = esc(meta.get("og_image_alt", full_title))
-    img_type = "image/png" if img.lower().endswith(".png") else "image/jpeg"
+    img_type = "image/png" if img_path.lower().endswith(".png") else "image/jpeg"
     img_dimensions = ""
     if meta.get("og_image_width") and meta.get("og_image_height"):
         img_dimensions = (f'\n<meta property="og:image:width" content="{meta.get("og_image_width")}">'
