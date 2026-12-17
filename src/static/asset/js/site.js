@@ -752,6 +752,27 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { threshold: 0.15 });
     Array.prototype.forEach.call(document.querySelectorAll('.tile, .bento > *'), function (c) { io.observe(c); });
+
+    /* Keep the live statistics reveal reliable in browsers with delayed IO callbacks. */
+    var statsTiles = Array.prototype.slice.call(document.querySelectorAll('#signal-board .tile'));
+    var revealVisibleStats = function () {
+      statsTiles = statsTiles.filter(function (tile, i) {
+        if (tile.classList.contains('is-in')) return false;
+        var rect = tile.getBoundingClientRect();
+        if (rect.top < window.innerHeight * .94 && rect.bottom > window.innerHeight * .06) {
+          window.setTimeout(function () { tile.classList.add('is-in'); }, i * 55);
+          return false;
+        }
+        return true;
+      });
+      if (!statsTiles.length) {
+        window.removeEventListener('scroll', revealVisibleStats);
+        window.removeEventListener('resize', revealVisibleStats);
+      }
+    };
+    window.addEventListener('scroll', revealVisibleStats, { passive: true });
+    window.addEventListener('resize', revealVisibleStats);
+    revealVisibleStats();
   })();
 
   /* Footer year */
