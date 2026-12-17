@@ -2242,3 +2242,10 @@ html,body{max-width:100%;overflow-x:clip}
   .hero3__actions{bottom:250px}
 }
 
+
+
+/* The live signal board must remain readable even if scroll-reveal callbacks are delayed. */
+#signal-board .tile{opacity:1;transform:none}
+#signal-board .tile.is-in{animation:signalTileRise .75s var(--ease-out-expo,cubic-bezier(.16,1,.3,1)) both;animation-delay:calc(var(--d,0ms) + 80ms)}
+@keyframes signalTileRise{from{opacity:0;transform:translate3d(0,24px,0) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#signal-board .tile.is-in{animation:none}}
