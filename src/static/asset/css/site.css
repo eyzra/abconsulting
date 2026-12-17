@@ -2125,3 +2125,4 @@ main > .hero3:first-child{padding-top:0!important}
 @media (max-height:760px) and (min-width:700px){.hero3__lead{display:none}}
 .hero3__rest{width:100%}.hero3 .ask{width:min(600px,100%)!important;align-self:center}
 .hero3 .ask{margin-top:0;max-width:none}
+.section#signal-board .tile{opacity:1;transform:none}
