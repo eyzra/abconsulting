@@ -872,7 +872,7 @@ def footer():
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> AB Consulting. Abuja, Nigeria.</span>
       <ul>
-        <li><a href="feed.xml">RSS</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
         <li><a href="https://www.instagram.com/drbarnabasamu" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.linkedin.com/in/barnabasamu" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://youtube.com/@drbarnabasamu" target="_blank" rel="noopener">YouTube</a></li>
@@ -885,7 +885,6 @@ def footer():
       <a href="terms.html">Terms</a>
       <a href="cookies.html">Cookies</a>
       <a href="accessibility.html">Accessibility</a>
-      <a href="cookies.html#choices">Cookie choices</a>
       <a href="about.html#who-we-serve">Who we serve</a>
     </nav>
   </div>
