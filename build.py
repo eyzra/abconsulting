@@ -24,7 +24,7 @@ DIST = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else ROOT / "dist"
 SITE = "https://abconsulting.ng"
 BOOKING = "book.html"
 FORMSPREE = "https://formspree.io/f/xrppqrej"
-VERSION = "20261217h"
+VERSION = "20261217i"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -637,6 +637,20 @@ def signal_bar(inds):
             f'<i aria-hidden="true"></i>Live signal</a><div class="signal__track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
 
 
+def home_research(eds):
+    reports = [e for e in eds if e["kind"] == "beyond-the-model"]
+    if not reports:
+        return ""
+    latest = max(reports, key=lambda e: (e["d"], int(e.get("issue", 0))))
+    dek = esc(latest.get("dek", ""))
+    return (f'<section class="research-welcome" aria-label="Featured research"><div class="container">'
+            f'<a class="research-welcome__card glass" href="{latest["file"]}">'
+            f'<span class="research-welcome__label">Latest research <i></i> {nice_date(latest["d"])}</span>'
+            f'<span class="research-welcome__copy"><strong>{esc(latest["title"])}</strong><span>{dek}</span></span>'
+            f'<span class="research-welcome__action">Read the analysis {ARROW_R}</span>'
+            f'</a></div></section>')
+
+
 def signal_snapshot(inds):
     by_key = {i["key"]: i for i in inds}
     featured = [by_key[key] for key in ("inflation", "naira", "mpr", "reserves") if key in by_key]
@@ -1007,6 +1021,7 @@ def build():
         "{{FORM_CONTACT}}": FORMSPREE, "{{FORM_BOOK}}": FORMSPREE, "{{FORM_SCORECARD}}": FORMSPREE,
         "{{HOME_INSIGHTS}}": home_insights(eds), "{{CS_CHIP}}": cs_chip(eds), "{{SIGNAL_BAR}}": signal_bar(inds),
         "{{SIGNAL_SNAPSHOT}}": signal_snapshot(inds),
+        "{{HOME_RESEARCH}}": home_research(eds),
         "{{SIGNAL_BOARD}}": signal_board(inds), "{{HERO_WIDGETS}}": hero_widgets(eds, inds),
         "{{ASK}}": ask_bar(), "{{SHAPES}}": hero_shapes(), "{{ICON}}": ICON, "{{LOGO}}": LOGO,
         "{{CS_ARCHIVE}}": archive(eds, "clear-signal"), "{{BTM_ARCHIVE}}": archive(eds, "beyond-the-model"),
