@@ -2309,3 +2309,17 @@ html,body{max-width:100%;overflow-x:clip}
 .research-welcome__action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 @media(max-width:700px){.research-welcome{padding:14px 0 20px}.research-welcome__card{grid-template-columns:1fr;gap:12px;padding:19px;border-radius:18px}.research-welcome__copy strong{font-size:1.35rem}.research-welcome__action{margin-top:2px}}
 @media(prefers-reduced-motion:reduce){.research-welcome__card{transition:none}}
+
+
+/* Hero headline refinement: more breathing room and balanced wrapping. */
+.hero3--editorial .hero3__copy{width:min(820px,70vw)}
+.hero3--editorial .hero3__title{max-width:15ch;font-size:clamp(3.25rem,6.7vw,7rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.hero3--editorial .hero3__lead{max-width:43rem}
+@media(max-width:1000px){.hero3--editorial .hero3__copy{width:min(760px,78vw)}}
+@media(max-width:700px){
+  .hero3--editorial .hero3__copy{width:auto}
+  .hero3--editorial .hero3__title{max-width:14ch;font-size:clamp(2.7rem,10vw,4.5rem);line-height:.98;letter-spacing:-.03em;min-height:2em}
+  .hero3--editorial .hero3__lead{max-width:34rem}
+}
+@media(max-width:380px){.hero3--editorial .hero3__title{max-width:13ch;font-size:clamp(2.45rem,10.8vw,3.1rem)}}
+@media(prefers-reduced-motion:reduce){.hero3__title.is-changing,.hero3__lead.is-changing{animation:none}}
