@@ -7,7 +7,7 @@ role: Head of Research & Insight
 status: published
 dek: GDP can be accurate and still miss household reality. The gap between national growth and lived experience depends on who is growing, earning and being counted.
 tags: Nigeria, GDP, Inflation, Economic measurement, Households
-image: strategy-session-table.jpg
+image: editorial/growth-gap.jpg
 figure: GDP growth | 3.89% | Q1 2026 | up
 figure: Telecommunications growth | 10.98% | Q1 2026 | up
 figure: Financial services growth | 8.54% | Q1 2026 | up

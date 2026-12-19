@@ -7,7 +7,7 @@ role: Head of Research & Insight
 status: published
 dek: Trade, lending and health agreements can promise large gains, but their terms, timelines and implementation determine what reaches Nigerian firms and households.
 tags: Nigeria, AfCFTA, Public finance, Health policy, Trade
-image: strategy-session-table.jpg
+image: editorial/fine-print.jpg
 figure: AfCFTA tariff lines | 90% | Phased over 10 years | up
 figure: World Bank NAIJA loan | $500 million | Signed October 2026 | up
 figure: US-Nigeria health grants | $2.1 billion | 2026-2030 | up

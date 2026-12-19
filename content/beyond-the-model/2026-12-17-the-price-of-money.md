@@ -9,7 +9,7 @@ status: published
 reading: 8 min read
 dek: Nigerians are urged to save, invest and buy local. But when credit is costly, cash loses purchasing power and local procurement is weak, short-term choices can be the rational response to the incentives people face.
 tags: Nigeria, Credit, Savings, Local industry, Behaviour
-image: strategy-session-table.jpg
+image: editorial/price-of-money.jpg
 ---
 
 ## The question behind the slogans

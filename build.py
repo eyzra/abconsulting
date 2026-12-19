@@ -403,14 +403,19 @@ def byline(e, light=False):
 
 def edition_card(e, size="sm"):
     img = ""
-    if size == "lg" and e.get("image"):
-        img = f'<span class="ecard__img reveal-img"><img src="asset/img/{e["image"]}" alt="" loading="lazy"></span>'
+    cover_copy = ""
+    if e["kind"] == "beyond-the-model" and e.get("image"):
+        subtitle = esc(e.get("subtitle") or e.get("dek", ""))
+        img = (f'<span class="ecard__img ecard__cover"><img src="asset/img/{e["image"]}" alt="" loading="lazy">'
+               f'<span class="ecard__cover-copy"><strong>{esc(e["title"])}</strong><small>{subtitle}</small></span></span>')
+    else:
+        cover_copy = f'<strong class="ecard__title">{esc(e["title"])}</strong><span class="ecard__dek">{esc(e["dek"])}</span>'
     tags = "".join(f"<li>{esc(t)}</li>" for t in e["tags"][:3])
     no = f' &middot; No. {esc(e["issue"])}' if e.get("issue") else ""
     hay = esc(" ".join([e["title"], e["dek"], " ".join(e["tags"]), e["pub"]["name"]]).lower())
     return (f'<a class="ecard ecard--{size} ecard--{e["kind"]} glass-hover" href="{e["file"]}" data-kind="{e["kind"]}" data-search="{hay}">{img}'
             f'<span class="ecard__body"><span class="ecard__kicker">{e["pub"]["name"]}{no}{draft_badge(e)}</span>'
-            f'<strong class="ecard__title">{esc(e["title"])}</strong><span class="ecard__dek">{esc(e["dek"])}</span>'
+            f'{cover_copy}'
             f'<span class="ecard__foot"><time datetime="{e["date"]}">{nice_date(e["d"])}</time><ul class="tags">{tags}</ul></span>'
             f'<span class="ecard__go">Read{ARROW_R}</span></span></a>')
 
@@ -629,13 +634,14 @@ def tone(ind):
     return "pos" if ind["dir"] == ind.get("good", "up") else "neg"
 
 
-def signal_bar(inds):
+def signal_bar(inds, sticky=False):
     if not inds:
         return ""
     items = "".join(
         f'<li class="t-{tone(i)}"><span>{esc(i["label"])}</span><b>{esc(i["value"])}</b>{arrow(i["dir"])}<em>{esc(i["as_of"])}</em></li>'
         for i in inds)
-    return (f'<section class="signal" data-cms-ticker aria-label="Latest economic indicators"><a class="signal__tag" href="clear-signal.html">'
+    klass = "signal signal--sticky" if sticky else "signal"
+    return (f'<section class="{klass}" data-cms-ticker aria-label="Latest economic indicators"><a class="signal__tag" href="clear-signal.html">'
             f'<i aria-hidden="true"></i>Live signal</a><div class="signal__track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></section>')
 
 
@@ -1041,7 +1047,7 @@ def build():
         "{{HOME_INSIGHTS}}": home_insights(eds), "{{CS_CHIP}}": cs_chip(eds), "{{SIGNAL_BAR}}": signal_bar(inds),
         "{{SIGNAL_SNAPSHOT}}": signal_snapshot(inds),
         "{{HOME_RESEARCH}}": home_research(eds),
-        "{{SIGNAL_BOARD}}": signal_board(inds), "{{HERO_WIDGETS}}": hero_widgets(eds, inds),
+        "{{SIGNAL_BOARD}}": signal_board(inds), "{{INSIGHTS_SIGNAL_BAR}}": signal_bar(inds, sticky=True), "{{HERO_WIDGETS}}": hero_widgets(eds, inds),
         "{{ASK}}": ask_bar(), "{{SHAPES}}": hero_shapes(), "{{ICON}}": ICON, "{{LOGO}}": LOGO,
         "{{CS_ARCHIVE}}": archive(eds, "clear-signal"), "{{BTM_ARCHIVE}}": archive(eds, "beyond-the-model"),
         "{{INSIGHTS_ALL}}": insights_all(eds),

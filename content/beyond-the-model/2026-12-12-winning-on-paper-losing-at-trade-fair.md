@@ -7,7 +7,7 @@ role: Head of Research & Insight
 status: published
 dek: Nigeria's Q3 2026 trade surplus reached ?9.57 trillion. Its composition shows why a headline surplus does not automatically mean stronger domestic production.
 tags: Nigeria, Trade, Manufacturing, Imports, Local industry
-image: strategy-session-table.jpg
+image: editorial/trade-surplus.jpg
 figure: Merchandise trade surplus | ?9.57 trillion | Q3 2026 | up
 figure: Oil and gas share of exports | 90.24% | Q3 2026 | flat
 figure: Manufacturing trade deficit | ?9.98 trillion | Q3 2026 | up

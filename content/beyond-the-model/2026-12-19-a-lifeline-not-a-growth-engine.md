@@ -7,7 +7,7 @@ role: Head of Research & Insight
 status: published
 dek: Nigeria's formal remittance milestone is a real operational win. But most of those dollars support household survival, and the inflow alone cannot replace productive investment.
 tags: Nigeria, Remittances, Foreign exchange, Household finance, Investment
-image: strategy-session-table.jpg
+image: editorial/remittances.jpg
 figure: Monthly licensed remittances | $1 billion | November 2026 | up
 figure: CBN monthly target | $1.5 billion | By June 2027 | up
 figure: Total remittances, all channels | $22 billion | 2025 | flat

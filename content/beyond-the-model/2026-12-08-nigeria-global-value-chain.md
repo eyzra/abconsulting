@@ -7,7 +7,7 @@ role: Head of Research & Insight
 status: published
 dek: A record trade surplus masks a persistent pattern: Nigeria exports mainly raw materials and imports manufactured goods. Moving up the value chain depends on local processing and credible policy.
 tags: Nigeria, Trade, Manufacturing, Exports, Industrial policy
-image: strategy-session-table.jpg
+image: editorial/value-chain.jpg
 figure: Q1 trade surplus | ?7.55 trillion | Q1 2026 | up
 figure: Imports / exports | -18.17% / +2.77% | Q1 2026 | flat
 figure: Oil-linked exports | 90.24% | Q3 2026 | flat

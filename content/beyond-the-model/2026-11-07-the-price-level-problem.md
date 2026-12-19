@@ -9,7 +9,7 @@ status: draft
 reading: 14 min read
 dek: Headline inflation fell to 14.63% in September, the lowest since 2020. Most Nigerians say life costs more than ever. Both statements hold, and the gap between them shapes the next six months of policy.
 tags: Inflation, Behaviour, Monetary policy, Elections
-image: strategy-session-table.jpg
+image: editorial/price-level.jpg
 figure: Headline inflation | 14.63% | September 2026 | down
 figure: Food inflation | 19.59% | September 2026 | down
 figure: Policy rate | 23% | After 350bp cut | down

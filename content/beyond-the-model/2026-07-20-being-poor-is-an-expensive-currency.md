@@ -7,7 +7,7 @@ role: Head of Research & Insight
 status: published
 dek: Poverty is not only a shortage of income or assets. It can also mean paying more for essentials, credit and access to the opportunities that make it possible to earn.
 tags: Nigeria, Poverty, Household finance, Credit, Inequality
-image: strategy-session-table.jpg
+image: editorial/expensive-currency.jpg
 ---
 
 
