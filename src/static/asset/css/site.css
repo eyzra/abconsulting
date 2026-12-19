@@ -2432,3 +2432,35 @@ html,body{max-width:100%;overflow-x:clip}
   .careers-hero p{margin-top:14px}
   .careers-hero .btn-row{margin-top:18px}
 }
+
+
+/* Hero fit pass: keep generous top spacing, readable type and prominent imagery. */
+.hero,.page-hero,.ed-hero,.unit-hero,.careers-hero{padding-top:clamp(48px,7svh,84px);padding-bottom:clamp(38px,5svh,64px)}
+.page-hero h1,.ed-hero h1,.careers-hero h1,.unit-hero h1{font-size:clamp(2.2rem,min(4.4vw,7.5svh),4.7rem);line-height:1}
+.page-hero__lead,.ed-hero__dek,.careers-hero p,.unit-hero__lead{font-size:clamp(1rem,min(1.25vw,2.3svh),1.16rem);line-height:1.48}
+.unit-hero{min-height:calc(100svh - var(--header-h,76px))}
+.page-research .unit-hero{min-height:calc(100svh - var(--header-h,76px) - 42px)}
+.unit-hero__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center}
+.unit-hero__media{max-height:none;max-width:none;aspect-ratio:4/5}
+.unit-hero__lead{margin-top:22px}
+.unit-hero .btn-row{margin-top:30px}
+.page-hero .btn-row,.ed-hero .btn-row,.careers-hero .btn-row{margin-top:30px}
+.hero3--editorial .hero3__title{font-size:clamp(2.4rem,min(6.4vw,10.5svh),6.7rem)}
+.hero3--editorial .hero3__lead{font-size:clamp(1rem,min(1.3vw,2.4svh),1.2rem);line-height:1.5}
+.careers-hero h1{font-size:clamp(2.2rem,min(4.4vw,7.5svh),4.7rem)}
+@media(max-width:900px){
+  .unit-hero{min-height:0}
+  .unit-hero__grid{grid-template-columns:1fr;align-items:start}
+  .unit-hero__media{max-height:none;aspect-ratio:16/11}
+}
+@media(max-width:700px){
+  .hero,.page-hero,.ed-hero,.unit-hero,.careers-hero{padding-top:clamp(42px,6svh,64px);padding-bottom:clamp(30px,4svh,44px)}
+  .page-hero h1,.ed-hero h1,.careers-hero h1,.unit-hero h1{font-size:clamp(2rem,7.4vw,3.1rem);line-height:1.02}
+  .page-hero__lead,.ed-hero__dek,.careers-hero p,.unit-hero__lead{font-size:1rem;line-height:1.45}
+  .unit-hero__grid{gap:28px}
+  .unit-hero__media{max-height:none;aspect-ratio:16/11}
+  .unit-hero__lead{margin-top:18px}
+  .unit-hero .btn-row{margin-top:28px}
+  .page-hero .btn-row,.ed-hero .btn-row,.careers-hero .btn-row{margin-top:28px}
+  .hero3--editorial .hero3__title{font-size:clamp(2.15rem,9.2vw,3.4rem)}
+}
