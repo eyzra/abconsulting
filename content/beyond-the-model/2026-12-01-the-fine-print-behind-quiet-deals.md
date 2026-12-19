@@ -1,7 +1,7 @@
 ---
 title: The Fine Print Behind Quiet Deals
 subtitle: What AfCFTA, a $500 million World Bank loan and the US-Nigeria health pact actually mean on the ground
-date: 2026-12-19
+date: 2026-12-01
 author: Dr Lilian Onose Okpeku
 role: Head of Research & Insight
 status: published

@@ -1,7 +1,7 @@
 ---
 title: Winning on Paper, Losing at Trade Fair: Inside Nigeria's ?9.57 Trillion Surplus
 subtitle: A record trade surplus can hide the pressure on local producers and traders.
-date: 2026-12-19
+date: 2026-12-12
 author: Dr Lilian Onose Okpeku
 role: Head of Research & Insight
 status: published

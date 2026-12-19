@@ -2348,3 +2348,7 @@ html,body{max-width:100%;overflow-x:clip}
 .footer-legal a:hover{color:#fff;text-decoration:underline}
 @media(max-width:800px){.legal-layout{grid-template-columns:1fr}.legal-toc{position:relative;top:auto}.legal-toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.legal-toc ol{grid-template-columns:1fr}.legal-copy section{padding:22px 0}.footer-legal{gap:10px 18px}}
+
+/* Keep the Signal Board heading compact so its data is visible sooner. */
+#signal-board .signal-board__head{margin-bottom:24px}
+#signal-board .signal-board__head h2{font-size:clamp(1.65rem,3vw,2.5rem)}

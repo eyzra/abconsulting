@@ -1,7 +1,7 @@
 ---
 title: We Grow It, Mine It, Ship It: Nigeria's Place in the Global Value Chain
 subtitle: What Nigeria's trade numbers reveal about raw exports and local value creation
-date: 2026-12-19
+date: 2026-12-08
 author: Dr Lilian Onose Okpeku
 role: Head of Research & Insight
 status: published

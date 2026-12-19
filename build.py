@@ -60,6 +60,7 @@ NAV = [
     ]},
     {"key": "advisory", "label": "Advisory &amp; Development", "type": "sub", "items": [
         ("advisory", "Overview", "How we strengthen leaders and organisations", "advisory.html"),
+        ("dear-ceo", "Dear CEO", "Short leadership notes for business leaders", "advisory.html#dear-ceo"),
         ("training", "Corporate Training &amp; Development", "Surveys, diagnostics, training and retreats", "corporate-training.html"),
         ("coaching", "Executive Leadership Coaching", "For CEOs, the C-suite and senior executives", "executive-coaching.html"),
         ("consulting", "Business Consulting", "Find the gaps in performance and close them", "business-consulting.html"),
@@ -125,7 +126,7 @@ LECTURES = [
     ("heluvFRGSW4", "August 2026", "Lessons From A Recovering Procrastinator", "https://www.youtube.com/live/heluvFRGSW4"),
 ]
 SOCIAL = [
-    ("Instagram", "https://www.instagram.com/drbarnabasamu", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/>'),
+    ("Instagram", "https://www.instagram.com/abconsulting.ng/", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/>'),
     ("LinkedIn", "https://www.linkedin.com/in/barnabasamu", '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"/>'),
     ("YouTube", "https://youtube.com/@drbarnabasamu", '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>'),
     ("TikTok", "https://www.tiktok.com/@drbarnabas", '<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>'),
@@ -874,7 +875,7 @@ def footer():
       <span>&copy; <span data-year>2026</span> AB Consulting. Abuja, Nigeria.</span>
       <ul>
 
-        <li><a href="https://www.instagram.com/drbarnabasamu" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.instagram.com/abconsulting.ng/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.linkedin.com/in/barnabasamu" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://youtube.com/@drbarnabasamu" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://www.tiktok.com/@drbarnabas" target="_blank" rel="noopener">TikTok</a></li>
