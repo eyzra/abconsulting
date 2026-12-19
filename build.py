@@ -81,6 +81,7 @@ NAV = [
     ]},
     {"key": "about", "label": "About", "type": "sub", "items": [
         ("about", "About AB Consulting", "Purpose, values and how we work", "about.html"),
+        ("serve", "Who we serve", "The people and organisations we support", "about.html#who-we-serve"),
         ("careers", "Careers", "Build work that moves people forward", "careers.html"),
         ("approach", "Our approach: the 3 Cs", "Clarity, Connection, Commitment", "about.html#approach"),
         ("why", "Why AB Consulting", "Six reasons to work with us", "about.html#why"),
@@ -872,7 +873,7 @@ def footer():
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> AB Consulting. Abuja, Nigeria.</span>
       <ul>
-        <li><a href="/feed.xml">RSS</a></li>
+
         <li><a href="https://www.instagram.com/drbarnabasamu" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.linkedin.com/in/barnabasamu" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://youtube.com/@drbarnabasamu" target="_blank" rel="noopener">YouTube</a></li>
