@@ -2354,10 +2354,16 @@ html,body{max-width:100%;overflow-x:clip}
 #signal-board .signal-board__head h2{font-size:clamp(1.65rem,3vw,2.5rem)}
 
 /* Insights: pin the live indicators beneath the sticky navigation. */
-.page-insights .signal--sticky{position:sticky;top:var(--header-h);z-index:80;width:min(calc(100% - 32px),var(--maxw));margin:10px auto 0;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(18,17,21,.76);box-shadow:0 12px 38px rgba(0,0,0,.24);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
-.page-insights .signal--sticky .signal__tag{background:rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.14);border-radius:999px 0 0 999px}
-.page-insights .signal--sticky li{padding-top:12px;padding-bottom:12px}
-.page-insights .signal--sticky .signal__track{min-width:0}
+/* Insights market ribbon: slim, edge-to-edge glass directly below the navbar. */
+.page-insights .signal--sticky{position:sticky;top:var(--header-h);z-index:80;width:100%;height:42px;min-height:42px;max-height:42px;margin:0;border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:0;background:rgba(18,17,21,.82);box-shadow:none;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.page-insights .signal--sticky .signal__tag{height:42px;padding:0 18px;background:rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.14);border-radius:0}
+.page-insights .signal--sticky .signal__track,.page-insights .signal--sticky ul{height:42px;min-width:0}
+.page-insights .signal--sticky li{height:42px;padding:0 20px}
+@media(max-width:700px){
+  .page-insights .signal--sticky,.page-insights .signal--sticky .signal__tag,.page-insights .signal--sticky .signal__track,.page-insights .signal--sticky ul,.page-insights .signal--sticky li{height:40px;min-height:40px;max-height:40px}
+  .page-insights .signal--sticky .signal__tag{padding:0 12px;gap:7px;font-size:.62rem}
+  .page-insights .signal--sticky li{padding:0 14px;font-size:.78rem}
+}
 .ecard__cover{position:relative;isolation:isolate}
 .ecard__cover::after{content:"";position:absolute;inset:15% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(10,10,10,.15) 26%,rgba(10,10,10,.88) 100%);pointer-events:none}
 .ecard__cover-copy{position:absolute;z-index:1;left:clamp(15px,2.2vw,27px);right:clamp(15px,2.2vw,27px);bottom:clamp(14px,2vw,24px);display:grid;gap:7px;color:#fff;font-family:var(--sans)}
